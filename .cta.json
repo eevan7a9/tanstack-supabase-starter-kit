@@ -1,0 +1,24 @@
+{
+  "projectName": "tanstack-supabase-starter-kit",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "bun",
+  "includeExamples": true,
+  "tailwind": true,
+  "projectPreset": "default",
+  "addOnOptions": {},
+  "git": true,
+  "install": true,
+  "intent": true,
+  "routerOnly": false,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": [
+    "eslint",
+    "nitro",
+    "tanstack-query",
+    "shadcn",
+    "form",
+    "storybook"
+  ]
+}
