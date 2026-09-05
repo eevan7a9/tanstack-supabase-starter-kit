@@ -1,19 +1,19 @@
-import React from 'react'
+import React from 'react';
 
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router';
 
-import { Header } from './Header'
+import { Header } from './Header';
 
 type User = {
-  name: string
-}
+  name: string;
+};
 
 export const Route = createFileRoute('/')({
   component: () => <Page />,
-})
+});
 
 const Page: React.FC = () => {
-  const [user, setUser] = React.useState<User>()
+  const [user, setUser] = React.useState<User>();
 
   return (
     <article>
@@ -93,5 +93,5 @@ const Page: React.FC = () => {
         </div>
       </section>
     </article>
-  )
-}
+  );
+};

@@ -1,11 +1,5 @@
-import { Link } from '@tanstack/react-router'
-import {
-  ChevronDown,
-  LogIn,
-  Settings2,
-  UserPlus,
-  UserRound,
-} from 'lucide-react'
+import { Link, useNavigate } from '@tanstack/react-router';
+import { ChevronDown, LogIn, UserPlus, UserRound } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,10 +7,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from './ui/dropdown-menu'
-import ThemeToggle from './ThemeToggle'
+} from './ui/dropdown-menu';
+import ThemeToggle from './ThemeToggle';
+import { useAuth } from '#/lib/auth/use-auth';
 
 export default function Header() {
+  const auth = useAuth();
+  const navigate = useNavigate();
+
   return (
     <header className="sticky top-0 z-50 border-b border-(--line) bg-(--header-bg) px-4 backdrop-blur-lg">
       <nav
@@ -33,7 +31,7 @@ export default function Header() {
           </Link>
         </h2>
         <ThemeToggle />
-        <div className="order-3 ml-auto flex w-full flex-wrap items-center gap-x-4 gap-y-1 pb-1 text-sm font-semibold sm:order-none sm:w-auto sm:flex-nowrap sm:pb-0">
+        <div className="order-3 ml-auto flex w-full flex-wrap items-center gap-x-4 gap-y-1 pb-1 text-sm font-semibold sm:order-0 sm:w-auto sm:flex-nowrap sm:pb-0">
           <Link
             to="/"
             className="nav-link"
@@ -64,73 +62,79 @@ export default function Header() {
             Docs
           </a>
         </div>
-        <div className="ml-auto flex items-center gap-2 border-l border-[var(--line)] pl-3 sm:gap-3">
-          <Link
-            to="/auth/login"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 text-sm font-semibold text-[var(--sea-ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)] sm:px-4"
-          >
-            <LogIn aria-hidden="true" className="size-4" />
-            Sign in
-          </Link>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label="Open account menu"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-[var(--sea-ink-soft)] transition hover:bg-[var(--link-bg-hover)] hover:text-[var(--sea-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lagoon)]"
+        <div className="ml-auto flex items-center gap-2 border-l border-(--line) pl-3 sm:gap-3">
+          {!auth.isLoading && !auth.isAuthenticated ? (
+            <>
+              <Link
+                to="/auth/login"
+                search={{ redirect: '/' }}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-(--chip-line) bg-(--chip-bg) px-3 text-sm font-semibold text-(--sea-ink) no-underline transition hover:-translate-y-0.5 hover:bg-(--link-bg-hover) sm:px-4"
               >
-                <UserRound aria-hidden="true" className="size-4" />
-                <span className="hidden sm:inline">Account</span>
-                <ChevronDown aria-hidden="true" className="size-3.5" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="min-w-56 rounded-xl border-[var(--line)] bg-[var(--header-bg)] p-2 text-[var(--sea-ink)] shadow-xl"
-            >
-              <DropdownMenuLabel className="px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--sea-ink-soft)]">
-                Your account
-              </DropdownMenuLabel>
-              <DropdownMenuItem disabled className="rounded-lg px-3 py-2">
-                <UserRound aria-hidden="true" />
-                Profile
-                <span className="ml-auto text-xs text-[var(--sea-ink-soft)]">
-                  Soon
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem disabled className="rounded-lg px-3 py-2">
-                <Settings2 aria-hidden="true" />
-                Settings
-                <span className="ml-auto text-xs text-[var(--sea-ink-soft)]">
-                  Soon
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator className="bg-[var(--line)]" />
-              <DropdownMenuItem asChild className="rounded-lg px-3 py-2">
-                <Link to="/auth/register">
-                  <UserPlus aria-hidden="true" />
-                  Create account
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="rounded-lg px-3 py-2">
-                <Link to="/auth/login">
+                <LogIn aria-hidden="true" className="size-4" />
+                Sign in
+              </Link>
+              <Link
+                to="/auth/register"
+                search={{ redirect: '/' }}
+                className="hidden h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-(--sea-ink-soft) no-underline transition hover:bg-(--link-bg-hover) hover:text-(--sea-ink) sm:inline-flex"
+              >
+                <UserPlus aria-hidden="true" className="size-4" />
+                Register
+              </Link>
+            </>
+          ) : null}
+          {!auth.isLoading && auth.isAuthenticated ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Open account menu"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-(--sea-ink-soft) transition hover:bg-(--link-bg-hover) hover:text-(--sea-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lagoon)"
+                >
+                  <UserRound aria-hidden="true" className="size-4" />
+                  <span className="hidden max-w-40 truncate sm:inline">
+                    {auth.user?.email ?? 'Account'}
+                  </span>
+                  <ChevronDown aria-hidden="true" className="size-3.5" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                className="min-w-56 rounded-xl border-(--line) bg-(--header-bg) p-2 text-(--sea-ink) shadow-xl"
+              >
+                <DropdownMenuLabel className="px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-(--sea-ink-soft)">
+                  {auth.user?.email ?? 'Your account'}
+                </DropdownMenuLabel>
+                <DropdownMenuItem asChild className="rounded-lg px-3 py-2">
+                  <Link to="/account">
+                    <UserRound aria-hidden="true" />
+                    Account
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-(--line)" />
+                <DropdownMenuItem
+                  className="rounded-lg px-3 py-2"
+                  onSelect={() => {
+                    void auth.signOut().then(() => navigate({ to: '/' }));
+                  }}
+                >
                   <LogIn aria-hidden="true" />
-                  Sign in
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                  Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
           <a
             href="https://github.com/TanStack"
             target="_blank"
             rel="noreferrer"
             aria-label="Go to TanStack GitHub"
-            className="hidden rounded-xl p-2 text-[var(--sea-ink-soft)] transition hover:bg-[var(--link-bg-hover)] hover:text-[var(--sea-ink)] sm:block"
+            className="hidden rounded-xl p-2 text-(--sea-ink-soft) transition hover:bg-(--link-bg-hover) hover:text-(--sea-ink) sm:block"
           >
             GitHub
           </a>
         </div>
       </nav>
     </header>
-  )
+  );
 }

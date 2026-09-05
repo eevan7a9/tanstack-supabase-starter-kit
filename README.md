@@ -1,214 +1,150 @@
-Welcome to your new TanStack Start app!
+# TanStack + Supabase Starter Kit
 
-# Getting Started
+A full-stack starter for building React applications with [TanStack Start](https://tanstack.com/start), [TanStack Router](https://tanstack.com/router), and [Supabase](https://supabase.com/).
 
-To run this application:
+It includes SSR-ready Supabase clients, authentication flows, protected routes, database migrations, and Row Level Security (RLS) policies. Tailwind CSS, TanStack Query, Storybook, Vitest, and Bun are included for a productive development workflow.
+
+## Getting Started
+
+### Prerequisites
+
+- [Bun](https://bun.sh/)
+- A [Supabase](https://supabase.com/) project, or the [Supabase CLI](https://supabase.com/docs/guides/cli) for local development
+
+### Install
 
 ```bash
 bun install
-bun --bun run dev
+cp .env.example .env
 ```
 
-# Building For Production
+Add your Supabase credentials to `.env`:
 
-To build this application for production:
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+```
+
+The publishable key is safe to use in the browser. Never expose a Supabase secret or service-role key in client-side code.
+
+### Hosted Supabase
+
+1. Create a project at [supabase.com/dashboard](https://supabase.com/dashboard).
+2. Copy the project URL and publishable key into `.env`.
+3. Apply the database migrations:
+
+   ```bash
+   bunx supabase link --project-ref your-project-ref
+   bunx supabase db push
+   ```
+
+4. Start the app:
+
+   ```bash
+   bun --bun run dev
+   ```
+
+### Local Supabase
+
+Make sure Docker is running, then start the local Supabase stack:
 
 ```bash
-bun --bun run build
+bunx supabase start
 ```
 
-## Styling
-
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
-
-## Linting & Formatting
-
-This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
+Use the API URL and publishable key printed by the command in `.env`. Reset the local database and apply all migrations with:
 
 ```bash
-bun --bun run lint
-bun --bun run format
-bun --bun run check
+bunx supabase db reset
 ```
 
-## Deploy with Nitro
-
-This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
+Check whether the local Supabase services, including the database, are still active:
 
 ```bash
-npm run build
-node dist/server/index.mjs
+bunx supabase status
 ```
 
-The build output is a self-contained Node server. To deploy, push the `dist/` directory to your host (Render, Fly.io, your own VPS, etc.) and run the server command above.
-
-For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tuning, see https://v3.nitro.build/deploy.
-
-## Shadcn
-
-Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
+If the Supabase CLI is not available, check the Docker containers directly:
 
 ```bash
-pnpm dlx shadcn@latest add button
+docker ps --filter "name=supabase" --format "table {{.Names}}\t{{.Status}}"
 ```
 
-## Routing
+The database is active when the `supabase_db_<project-name>` container is listed as `Up` (ideally `healthy`).
 
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
+Run the database tests with:
 
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from '@tanstack/react-router'
+```bash
+bunx supabase test db
 ```
 
-Then anywhere in your JSX you can use it like so:
+Stop the local services when finished:
 
-```tsx
-<Link to="/about">About</Link>
+```bash
+bunx supabase stop
 ```
 
-This will create a link that will navigate to the `/about` route.
+## Environment Variables
 
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
+`.env.example` contains the complete list of supported variables:
 
-### Using A Layout
+| Variable                        | Required | Description                            |
+| ------------------------------- | -------- | -------------------------------------- |
+| `VITE_SUPABASE_URL`             | Yes      | Supabase project URL                   |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Yes      | Supabase browser publishable key       |
+| `RESEND_API_KEY`                | Optional | API key for Resend email delivery      |
+| `EMAIL_ADDRESS_FROM`            | Optional | Sender address used for email delivery |
+| `GOOGLE_CLIENT_ID`              | Optional | Google OAuth client ID                 |
+| `GOOGLE_CLIENT_SECRET`          | Optional | Google OAuth client secret             |
 
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
+## Scripts
 
-Here is an example layout that includes a header:
+Run these commands from the project root:
 
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+| Command                         | Description                               |
+| ------------------------------- | ----------------------------------------- |
+| `bun --bun run dev`             | Start the development server on port 3000 |
+| `bun --bun run generate-routes` | Regenerate the TanStack route tree        |
+| `bun --bun run build`           | Build the application for production      |
+| `bun --bun run preview`         | Preview the production build locally      |
+| `bun --bun run lint`            | Run ESLint                                |
+| `bun --bun run test`            | Run the Vitest test suite                 |
+| `bun --bun run format`          | Format files and apply ESLint fixes       |
+| `bun --bun run check`           | Check formatting without changing files   |
+| `bun --bun run storybook`       | Start Storybook on port 6006              |
+| `bun --bun run build-storybook` | Build Storybook for deployment            |
 
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
+### Supabase CLI (Optional)
 
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
+These commands are useful for local Supabase development and database migrations. Run them from the project root.
 
-## Server Functions
+| Command                                          | Description                                                                 |
+| ------------------------------------------------ | --------------------------------------------------------------------------- |
+| `bunx supabase init`                             | Initialize Supabase in a project that does not have a `supabase/` directory |
+| `bunx supabase start`                            | Start the local Supabase stack                                              |
+| `bunx supabase status`                           | Show local Supabase service URLs and keys                                   |
+| `bunx supabase stop`                             | Stop the local Supabase stack                                               |
+| `bunx supabase migration new <name>`             | Create a new migration file                                                 |
+| `bunx supabase db diff -f <name>`                | Generate a migration from local schema changes                              |
+| `bunx supabase db push --dry-run`                | Preview migrations that would be applied to a linked project                |
+| `bunx supabase db push`                          | Apply local migrations to a linked project                                  |
+| `bunx supabase db reset`                         | Rebuild the local database and apply all migrations                         |
+| `bunx supabase test db`                          | Run the database and RLS tests                                              |
+| `bunx supabase link --project-ref <project-ref>` | Link the local project to a hosted Supabase project                         |
 
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
+> `supabase init` is only needed when setting up Supabase in a new repository; this starter already includes a `supabase/` directory.
 
-```tsx
-import { createServerFn } from '@tanstack/react-start'
+## Project Structure
 
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
+- `src/routes` — TanStack file-based routes
+- `src/lib/auth` — authentication helpers and protected-route logic
+- `src/lib/supabase` — browser and server Supabase clients
+- `supabase/migrations` — database schema, grants, and RLS policies
+- `supabase/tests` — database and RLS tests
 
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
+## Learn More
 
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+- [TanStack Start](https://tanstack.com/start)
+- [TanStack Router](https://tanstack.com/router)
+- [TanStack Query](https://tanstack.com/query)
+- [Supabase documentation](https://supabase.com/docs)

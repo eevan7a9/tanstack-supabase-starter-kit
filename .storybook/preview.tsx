@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/tanstack-react'
+import type { Preview } from '@storybook/tanstack-react';
 
 const preview: Preview = {
   parameters: {
@@ -16,6 +16,6 @@ const preview: Preview = {
       test: 'todo',
     },
   },
-}
+};
 
-export default preview
+export default preview;
