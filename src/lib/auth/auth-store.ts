@@ -1,5 +1,17 @@
-import type { Session, User } from '@supabase/supabase-js';
+import type { Session } from '@supabase/supabase-js';
+import {
+  recordCurrentAccountActivity,
+  requestAccountPasswordReset,
+} from '#/lib/account-activity/account-activity-functions';
 import { getSupabaseClient } from '#/lib/supabase/client';
+import type { User } from '#/types/user';
+import { changePasswordAndRevokeOtherSessions } from './password-change';
+import {
+  getGoogleOAuthRedirectUrl,
+  getEmailConfirmationRedirectUrl,
+  getPasswordRecoveryRedirectUrl,
+} from './redirect';
+import { devLogger } from '#/lib/utils';
 
 export interface AuthState {
   isLoading: boolean;
@@ -11,20 +23,28 @@ export interface AuthStore extends AuthState {
   readonly isAuthenticated: boolean;
   readonly ready: Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
+  signInWithGoogle: (redirect?: string) => Promise<void>;
   signUp: (
     email: string,
     password: string,
     username: string,
+    redirect?: string,
   ) => Promise<{ needsEmailConfirmation: boolean }>;
+  resendSignUpConfirmation: (email: string, redirect?: string) => Promise<void>;
   requestPasswordReset: (email: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
-  signOut: () => Promise<void>;
+  changePassword: (
+    currentPassword: string,
+    newPassword: string,
+  ) => Promise<void>;
+  signOut: (scope?: 'global' | 'local' | 'others') => Promise<void>;
   subscribe: (listener: () => void) => () => void;
 }
 
 const listeners = new Set<() => void>();
 let state: AuthState = { isLoading: true, session: null, user: null };
 let initialized = false;
+let signInInFlight: Promise<void> | null = null;
 
 let resolveReady: () => void = () => undefined;
 const ready = new Promise<void>((resolve) => {
@@ -52,7 +72,7 @@ function initialize() {
   }
 
   client.auth.getSession().then(({ data, error }) => {
-    if (error) console.error('Unable to restore Supabase session', error);
+    if (error) devLogger.error('Unable to restore Supabase session', error);
     update({
       isLoading: false,
       session: data.session,
@@ -71,6 +91,16 @@ function initialize() {
 }
 
 initialize();
+
+async function recordActivity(
+  type: 'login' | 'logout' | 'password_reset' | 'password_changed',
+) {
+  try {
+    await recordCurrentAccountActivity({ data: { type } });
+  } catch (error) {
+    devLogger.error('Unable to record account activity', error);
+  }
+}
 
 export const authStore: AuthStore = {
   ready,
@@ -92,15 +122,44 @@ export const authStore: AuthStore = {
   },
 
   async signIn(email, password) {
+    if (signInInFlight) return signInInFlight;
+
+    signInInFlight = (async () => {
+      const client = getSupabaseClient();
+      if (!client) {
+        throw new Error('Supabase auth is only available in the browser.');
+      }
+      const { error } = await client.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (error) throw error;
+      await recordActivity('login');
+    })();
+
+    try {
+      await signInInFlight;
+    } finally {
+      signInInFlight = null;
+    }
+  },
+
+  async signInWithGoogle(redirect) {
     const client = getSupabaseClient();
     if (!client) {
       throw new Error('Supabase auth is only available in the browser.');
     }
-    const { error } = await client.auth.signInWithPassword({ email, password });
+
+    const { error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: getGoogleOAuthRedirectUrl(window.location.origin, redirect),
+      },
+    });
     if (error) throw error;
   },
 
-  async signUp(email, password, username) {
+  async signUp(email, password, username, redirect) {
     const client = getSupabaseClient();
     if (!client) {
       throw new Error('Supabase auth is only available in the browser.');
@@ -108,17 +167,52 @@ export const authStore: AuthStore = {
     const { data, error } = await client.auth.signUp({
       email,
       password,
-      options: { data: { username } },
+      options: {
+        data: { username },
+        emailRedirectTo: getEmailConfirmationRedirectUrl(
+          window.location.origin,
+          redirect,
+        ),
+      },
     });
     if (error) throw error;
     return { needsEmailConfirmation: !data.session };
   },
 
-  async signOut() {
+  async resendSignUpConfirmation(email, redirect) {
+    const client = getSupabaseClient();
+    if (!client) {
+      throw new Error('Supabase auth is only available in the browser.');
+    }
+
+    const { error } = await client.auth.resend({
+      type: 'signup',
+      email,
+      options: {
+        emailRedirectTo: getEmailConfirmationRedirectUrl(
+          window.location.origin,
+          redirect,
+        ),
+      },
+    });
+    if (error) throw error;
+  },
+
+  async signOut(scope = 'global') {
     const client = getSupabaseClient();
     if (!client) return;
-    const { error } = await client.auth.signOut();
-    if (error) throw error;
+    await recordActivity('logout');
+    const { error } = await client.auth.signOut({ scope });
+    if (error) {
+      devLogger.error('[auth] sign_out_failed', {
+        scope,
+        name: error.name,
+        code: error.code,
+        status: error.status,
+      });
+      throw error;
+    }
+    devLogger.info('[auth] sign_out_succeeded', { scope });
   },
 
   async requestPasswordReset(email) {
@@ -126,10 +220,26 @@ export const authStore: AuthStore = {
     if (!client) {
       throw new Error('Supabase auth is only available in the browser.');
     }
-    const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback`,
+
+    const redirectTo = getPasswordRecoveryRedirectUrl(window.location.origin);
+    devLogger.info('[auth] password_reset_request_started', {
+      origin: window.location.origin,
     });
-    if (error) throw error;
+
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo,
+    });
+    if (error) {
+      devLogger.error('[auth] password_reset_request_failed', {
+        name: error.name,
+        code: error.code,
+        status: error.status,
+      });
+      throw error;
+    }
+
+    devLogger.info('[auth] password_reset_request_accepted');
+    await requestAccountPasswordReset({ data: { email } });
   },
 
   async updatePassword(password) {
@@ -138,7 +248,36 @@ export const authStore: AuthStore = {
       throw new Error('Supabase auth is only available in the browser.');
     }
     const { error } = await client.auth.updateUser({ password });
-    if (error) throw error;
+    if (error) {
+      devLogger.error('[auth] password_update_failed', {
+        name: error.name,
+        code: error.code,
+        status: error.status,
+      });
+      throw error;
+    }
+    devLogger.info('[auth] password_update_succeeded');
+    await recordActivity('password_reset');
+  },
+
+  async changePassword(currentPassword, newPassword) {
+    const client = getSupabaseClient();
+    if (!client) {
+      throw new Error('Supabase auth is only available in the browser.');
+    }
+
+    const email = state.user?.email;
+    if (!email) {
+      throw new Error('Your account does not have an email address.');
+    }
+
+    await changePasswordAndRevokeOtherSessions(
+      client,
+      email,
+      currentPassword,
+      newPassword,
+    );
+    await recordActivity('password_changed');
   },
   subscribe(listener) {
     listeners.add(listener);

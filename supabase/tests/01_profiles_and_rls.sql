@@ -1,11 +1,13 @@
 begin;
 
-select plan(21);
+select plan(23);
 
 select has_table('public', 'profiles', 'profiles table exists');
 select col_is_pk('public', 'profiles', 'id', 'profile id is the primary key');
 select col_is_fk('public', 'profiles', 'id', 'profile id references auth users');
 select has_column('public', 'profiles', 'username', 'profiles has optional username');
+select has_column('public', 'profiles', 'birthdate', 'profiles has optional birthdate');
+select has_column('public', 'profiles', 'country', 'profiles has optional country');
 select has_column('public', 'profiles', 'created_at', 'profiles has created_at');
 select has_column('public', 'profiles', 'updated_at', 'profiles has updated_at');
 select ok((select relrowsecurity from pg_class where oid = 'public.profiles'::regclass), 'profiles has RLS enabled');
@@ -42,7 +44,7 @@ select is(
 );
 select is((select count(*)::integer from public.profiles where id = '11111111-1111-4111-8111-111111111111'), 1, 'user A can select own profile');
 select lives_ok(
-  $$update public.profiles set username = 'updated-a' where id = '11111111-1111-4111-8111-111111111111'$$,
+  $$update public.profiles set username = 'updated-a', birthdate = '1990-01-02', country = 'PH' where id = '11111111-1111-4111-8111-111111111111'$$,
   'user A can update own profile'
 );
 select is((select username from public.profiles where id = '11111111-1111-4111-8111-111111111111'), 'updated-a', 'user A update is persisted');

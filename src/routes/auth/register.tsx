@@ -1,16 +1,47 @@
-import { createFileRoute } from '@tanstack/react-router';
+import {
+  createFileRoute,
+  Link,
+  redirect as routerRedirect,
+} from '@tanstack/react-router';
 
 import { AuthForm } from '#/components/auth/AuthForm';
-import { sanitizeRedirect } from '#/lib/auth/redirect';
+import { getCurrentClaims } from '#/lib/auth/auth-functions';
+import { getSafeRedirect } from '#/lib/auth/redirect';
+
+type RegisterSearch = {
+  redirect?: string;
+};
 
 export const Route = createFileRoute('/auth/register')({
-  validateSearch: (search) => ({
-    redirect: sanitizeRedirect(search.redirect),
-  }),
+  beforeLoad: async ({ search }) => {
+    if (await getCurrentClaims()) {
+      throw routerRedirect({ to: search.redirect ?? '/' });
+    }
+  },
+  validateSearch: (search: Record<string, unknown>): RegisterSearch => {
+    const redirect = getSafeRedirect(search.redirect);
+
+    return redirect ? { redirect } : {};
+  },
   component: RegisterPage,
 });
 
 function RegisterPage() {
   const { redirect } = Route.useSearch();
-  return <AuthForm mode="register" redirect={redirect} />;
+  return (
+    <main className="flex flex-col flex-1 items-center justify-center px-4 py-12 sm:py-16">
+      <AuthForm mode="register" redirect={redirect} />
+
+      <p className="mt-8 flex gap-1">
+        Already have an account?
+        <Link
+          to="/auth/login"
+          search={redirect ? { redirect } : {}}
+          className="font-semibold"
+        >
+          Login here
+        </Link>
+      </p>
+    </main>
+  );
 }

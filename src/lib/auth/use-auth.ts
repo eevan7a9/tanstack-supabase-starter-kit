@@ -12,10 +12,14 @@ const serverAuthSnapshot: AuthStore = {
   isAuthenticated: false,
   ready: Promise.resolve(),
   signIn: (...args) => authStore.signIn(...args),
+  signInWithGoogle: (...args) => authStore.signInWithGoogle(...args),
   signUp: (...args) => authStore.signUp(...args),
+  resendSignUpConfirmation: (...args) =>
+    authStore.resendSignUpConfirmation(...args),
   requestPasswordReset: (...args) => authStore.requestPasswordReset(...args),
   updatePassword: (...args) => authStore.updatePassword(...args),
-  signOut: () => authStore.signOut(),
+  changePassword: (...args) => authStore.changePassword(...args),
+  signOut: (scope) => authStore.signOut(scope),
   subscribe: () => () => undefined,
 };
 

@@ -5,7 +5,7 @@ import {
   SubscribeButton,
   TextArea,
   TextField,
-} from '../components/demo.FormComponents';
+} from '../components/DemoFormComponents';
 import { fieldContext, formContext } from './demo.form-context';
 
 export const { useAppForm } = createFormHook({

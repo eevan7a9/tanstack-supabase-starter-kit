@@ -1,5 +1,18 @@
 project_id = "supabase-tanstack"
 
+[auth]
+site_url = "env(SUPABASE_SITE_URL)"
+additional_redirect_urls = [
+  "http://localhost:3000/auth/*",
+  "http://127.0.0.1:3000/auth/*",
+]
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
+
 [db]
 major_version = 15
 
