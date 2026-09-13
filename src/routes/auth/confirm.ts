@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { handleEmailConfirmation } from '#/lib/auth/email-confirmation';
-import { createSupabaseServerClient } from '#/lib/supabase/server';
+import { handleEmailConfirmation } from '@/lib/auth/email-confirmation';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const Route = createFileRoute('/auth/confirm')({
   server: {

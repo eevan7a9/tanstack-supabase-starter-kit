@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-import { Button } from '#/components/ui/button';
-import { getAuthErrorMessage } from '#/lib/auth/auth-error';
-import { useAuth } from '#/lib/auth/use-auth';
+import { Button } from '@/components/ui/button';
+import { getAuthErrorMessage } from '@/lib/auth/auth-error';
+import { useAuth } from '@/lib/auth/use-auth';
 import { AuthCard } from './AuthCard';
 import { AuthField } from './AuthField';
 import { FormErrorMessage } from './FormErrorMessage';

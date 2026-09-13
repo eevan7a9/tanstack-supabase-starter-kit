@@ -1,13 +1,13 @@
-import ThemeToggle from '#/components/ThemeToggle';
+import ThemeToggle from '@/components/ThemeToggle';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '#/components/ui/card';
-import { Separator } from '#/components/ui/separator';
-import { cn } from '#/lib/utils';
+} from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 export default function UserPreference({ className }: { className?: string }) {
   return (

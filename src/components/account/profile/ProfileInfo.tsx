@@ -3,33 +3,33 @@ import { CalendarIcon } from 'lucide-react';
 import { useRouter } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
-import { Button } from '#/components/ui/button';
-import { Calendar } from '#/components/ui/calendar';
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '#/components/ui/card';
-import { Input } from '#/components/ui/input';
-import { Label } from '#/components/ui/label';
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '#/components/ui/popover';
+} from '@/components/ui/popover';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '#/components/ui/select';
-import { Separator } from '#/components/ui/separator';
-import { updateCurrentProfile } from '#/lib/profile/profile-functions';
-import { cn } from '#/lib/utils';
-import type { CurrentUser, Profile } from '#/types/user';
+} from '@/components/ui/select';
+import { Separator } from '@/components/ui/separator';
+import { updateCurrentProfile } from '@/lib/profile/profile-functions';
+import { cn } from '@/lib/utils';
+import type { CurrentUser, Profile } from '@/types/user';
 
 type ProfileInfoProps = {
   className?: string;

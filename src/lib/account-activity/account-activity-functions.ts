@@ -1,19 +1,19 @@
 import { z } from 'zod';
 import { createServerFn } from '@tanstack/react-start';
-import { createSupabaseServerClient } from '#/lib/supabase/server';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 import {
   accountActivityDescriptions,
   activitySchema,
-} from '#/types/account-activity';
+} from '@/types/account-activity';
 import type {
   AccountActivity,
   AccountActivityType,
-} from '#/types/account-activity';
+} from '@/types/account-activity';
 import {
   logPasswordResetRequest,
   insertAccountActivity,
 } from './account-activity.server';
-import { devLogger } from '#/lib/utils';
+import { devLogger } from '@/lib/utils';
 
 const emailSchema = z.object({
   email: z.email().trim(),

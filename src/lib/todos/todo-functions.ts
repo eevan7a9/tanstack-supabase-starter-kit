@@ -1,11 +1,11 @@
 import { createServerFn } from '@tanstack/react-start';
-import { createSupabaseServerClient } from '#/lib/supabase/server';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 import {
   todoCreateSchema,
   todoDeleteSchema,
   todoStatusSchema,
-} from '#/types/todo';
-import type { Todo } from '#/types/todo';
+} from '@/types/todo';
+import type { Todo } from '@/types/todo';
 
 async function requireCurrentUser() {
   const supabase = createSupabaseServerClient();

@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import { createSupabaseServerClient } from '#/lib/supabase/server';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const getCurrentClaims = createServerFn({ method: 'GET' }).handler(
   async () => {

@@ -6,8 +6,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { X } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge } from '#/components/ui/badge';
-import { Button } from '#/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -16,15 +16,15 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '#/components/ui/dialog';
+} from '@/components/ui/dialog';
 import {
   currentNotificationSummaryQueryKey,
   currentNotificationsQueryKey,
   deleteCurrentNotification,
   markCurrentNotificationRead,
-} from '#/lib/notifications/notification-functions';
-import { cn } from '#/lib/utils';
-import type { Notification } from '#/types/notification';
+} from '@/lib/notifications/notification-functions';
+import { cn } from '@/lib/utils';
+import type { Notification } from '@/types/notification';
 
 interface NotificationDialogProps {
   notification: Notification;

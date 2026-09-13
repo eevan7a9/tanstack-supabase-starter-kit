@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import ChangePassword from '#/components/account/passwords/ChangePassword';
-import UserPreference from '#/components/account/preference/UserPreference';
-import SubscriptionInfo from '#/components/account/subscription/SubscriptionInfo';
-import { getCurrentSubscription } from '#/lib/subscription/subscription-functions';
+import ChangePassword from '@/components/account/passwords/ChangePassword';
+import UserPreference from '@/components/account/preference/UserPreference';
+import SubscriptionInfo from '@/components/account/subscription/SubscriptionInfo';
+import { getCurrentSubscription } from '@/lib/subscription/subscription-functions';
 
 export const Route = createFileRoute('/account/settings')({
   loader: () => getCurrentSubscription(),

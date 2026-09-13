@@ -1,5 +1,5 @@
-import { createSupabaseAdminClient } from '#/lib/supabase/admin.server';
-import type { AccountActivityType } from '#/types/account-activity';
+import { createSupabaseAdminClient } from '@/lib/supabase/admin.server';
+import type { AccountActivityType } from '@/types/account-activity';
 
 const configuredMaxActivityLogs = Number.parseInt(
   process.env.MAX_ACTIVITY_LOGS ?? '',

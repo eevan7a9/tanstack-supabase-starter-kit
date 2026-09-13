@@ -11,8 +11,8 @@ import {
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
 import ThemeToggle from './ThemeToggle';
-import { useAuth } from '#/lib/auth/use-auth';
-import { getCurrentProfile } from '#/lib/profile/profile-functions';
+import { useAuth } from '@/lib/auth/use-auth';
+import { getCurrentProfile } from '@/lib/profile/profile-functions';
 import { NotificationBell } from './notifications/NotificationBell';
 
 const navLinkClassName =

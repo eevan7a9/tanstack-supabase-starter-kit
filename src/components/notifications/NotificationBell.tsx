@@ -4,22 +4,22 @@ import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { BellIcon } from 'lucide-react';
-import { Button } from '#/components/ui/button';
-import { useAuth } from '#/lib/auth/use-auth';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/lib/auth/use-auth';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from '#/components/ui/dropdown-menu';
+} from '@/components/ui/dropdown-menu';
 import {
   currentNotificationSummaryQueryKey,
   currentNotificationsQueryKey,
   getCurrentNotificationSummary,
   getCurrentNotifications,
-} from '#/lib/notifications/notification-functions';
-import { getSupabaseClient } from '#/lib/supabase/client';
-import type { Notification } from '#/types/notification';
+} from '@/lib/notifications/notification-functions';
+import { getSupabaseClient } from '@/lib/supabase/client';
+import type { Notification } from '@/types/notification';
 import NotificationItem from './NotificationItem';
 
 export function NotificationBell() {

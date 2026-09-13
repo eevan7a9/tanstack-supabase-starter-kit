@@ -1,5 +1,5 @@
 import AccountNavigation from '@/components/account/AccountNavigation';
-import { getCurrentClaims } from '#/lib/auth/auth-functions';
+import { getCurrentClaims } from '@/lib/auth/auth-functions';
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/account')({

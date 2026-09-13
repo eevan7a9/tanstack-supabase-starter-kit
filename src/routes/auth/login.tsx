@@ -4,9 +4,9 @@ import {
   redirect as routerRedirect,
 } from '@tanstack/react-router';
 
-import { AuthForm } from '#/components/auth/AuthForm';
-import { getCurrentClaims } from '#/lib/auth/auth-functions';
-import { getSafeRedirect } from '#/lib/auth/redirect';
+import { AuthForm } from '@/components/auth/AuthForm';
+import { getCurrentClaims } from '@/lib/auth/auth-functions';
+import { getSafeRedirect } from '@/lib/auth/redirect';
 
 type LoginSearch = {
   redirect?: string;

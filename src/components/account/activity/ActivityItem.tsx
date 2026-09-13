@@ -1,10 +1,10 @@
 import { Check } from 'lucide-react';
-import { Badge } from '#/components/ui/badge';
+import { Badge } from '@/components/ui/badge';
 import {
   accountActivityDescriptions,
   accountActivityTitles,
-} from '#/types/account-activity';
-import type { AccountActivity } from '#/types/account-activity';
+} from '@/types/account-activity';
+import type { AccountActivity } from '@/types/account-activity';
 
 export function ActivityItem({
   activity,

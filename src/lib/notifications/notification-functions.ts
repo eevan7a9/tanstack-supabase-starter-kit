@@ -1,12 +1,12 @@
 import { createServerFn } from '@tanstack/react-start';
 import { setResponseHeader } from '@tanstack/react-start/server';
-import { createSupabaseServerClient } from '#/lib/supabase/server';
-import { notificationIdSchema } from '#/types/notification';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { notificationIdSchema } from '@/types/notification';
 import type {
   Notification,
   NotificationData,
   NotificationType,
-} from '#/types/notification';
+} from '@/types/notification';
 
 export function currentNotificationsQueryKey(userId: string) {
   return ['notifications', userId, 'list'] as const;

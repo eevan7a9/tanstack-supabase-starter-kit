@@ -8,7 +8,7 @@ import {
 import { DayPicker, getDefaultClassNames } from 'react-day-picker';
 import type { DayButton } from 'react-day-picker';
 
-import { Button, buttonVariants } from '#/components/ui/button.tsx';
+import { Button, buttonVariants } from '@/components/ui/button.tsx';
 
 function Calendar({
   className,

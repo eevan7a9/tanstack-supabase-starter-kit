@@ -262,7 +262,7 @@ export default function SubscriptionInfo({
 
       <CardDescription
         className={cn(
-          'text-sm font-light dark:text-gray-300 px-3 md:px-6 pt-4 border-t',
+          'text-sm font-light px-3 md:px-6 pt-4 border-t',
           getSubscriptionStateLabel(subscription) === 'Active'
             ? 'text-green-600'
             : 'text-red-600',

@@ -1,8 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import { accountActivityDescriptions } from '#/types/account-activity';
-import { insertAccountActivity } from '#/lib/account-activity/account-activity.server';
-import { createSupabaseServerClient } from '#/lib/supabase/server';
-import { profileSchema } from '#/types/user';
+import { accountActivityDescriptions } from '@/types/account-activity';
+import { insertAccountActivity } from '@/lib/account-activity/account-activity.server';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { profileSchema } from '@/types/user';
 
 async function requireCurrentUser() {
   const supabase = createSupabaseServerClient();

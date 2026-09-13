@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { handlePasswordRecovery } from '#/lib/auth/password-recovery';
-import { sanitizeRedirect } from '#/lib/auth/redirect';
-import { createSupabaseServerClient } from '#/lib/supabase/server';
+import { handlePasswordRecovery } from '@/lib/auth/password-recovery';
+import { sanitizeRedirect } from '@/lib/auth/redirect';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const Route = createFileRoute('/auth/callback')({
   server: {

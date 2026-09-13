@@ -2,19 +2,20 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'sonner';
-import { Button } from '#/components/ui/button';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '#/components/ui/card';
-import { Input } from '#/components/ui/input';
-import { Label } from '#/components/ui/label';
-import { getAuthErrorMessage } from '#/lib/auth/auth-error';
-import { useAuth } from '#/lib/auth/use-auth';
-import { cn } from '#/lib/utils';
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { getAuthErrorMessage } from '@/lib/auth/auth-error';
+import { canChangePassword } from '@/lib/auth/password-capabilities';
+import { useAuth } from '@/lib/auth/use-auth';
+import { cn } from '@/lib/utils';
 
 type PasswordField = 'currentPassword' | 'newPassword' | 'confirmPassword';
 
@@ -27,6 +28,10 @@ const fieldLabels: Record<PasswordField, string> = {
 export default function ChangePassword({ className }: { className?: string }) {
   const auth = useAuth();
   const navigate = useNavigate({ from: '/account/settings' });
+  const hasPasswordSignIn = canChangePassword(auth.user);
+  const isPasswordChangeUnavailable = auth.isLoading || !hasPasswordSignIn;
+  const isSocialOnly =
+    !auth.isLoading && auth.user !== null && !hasPasswordSignIn;
   const [values, setValues] = useState<Record<PasswordField, string>>({
     currentPassword: '',
     newPassword: '',
@@ -65,6 +70,7 @@ export default function ChangePassword({ className }: { className?: string }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isPasswordChangeUnavailable) return;
     if (!validate()) return;
 
     setIsSubmitting(true);
@@ -105,6 +111,7 @@ export default function ChangePassword({ className }: { className?: string }) {
                     : 'new-password'
                 }
                 value={values[field]}
+                disabled={isPasswordChangeUnavailable || isSubmitting}
                 onChange={(event) => updateField(field, event.target.value)}
                 aria-invalid={Boolean(errors[field])}
                 aria-describedby={errors[field] ? `${field}-error` : undefined}
@@ -123,12 +130,20 @@ export default function ChangePassword({ className }: { className?: string }) {
           <Button
             type="submit"
             className="mt-4 cursor-pointer"
-            disabled={isSubmitting}
+            disabled={isPasswordChangeUnavailable || isSubmitting}
           >
             {isSubmitting ? 'Updating...' : 'Change Password'}
           </Button>
         </form>
       </CardContent>
+
+      {isSocialOnly ? (
+        <CardDescription className="px-6">
+          You cannot change your password because you signed up with a social
+          login. Sign in with your social provider to manage access to your
+          account.
+        </CardDescription>
+      ) : null}
     </Card>
   );
 }

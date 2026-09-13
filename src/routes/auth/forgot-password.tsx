@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { getCurrentClaims } from '#/lib/auth/auth-functions';
-import { ForgotPasswordForm } from '#/components/auth/ForgotPasswordForm';
+import { getCurrentClaims } from '@/lib/auth/auth-functions';
+import { ForgotPasswordForm } from '@/components/auth/ForgotPasswordForm';
 
 export const Route = createFileRoute('/auth/forgot-password')({
   validateSearch: (search) => ({

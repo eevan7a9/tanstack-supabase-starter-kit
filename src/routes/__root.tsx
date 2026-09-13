@@ -15,7 +15,7 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools';
 import appCss from '../styles.css?url';
 
 import type { QueryClient } from '@tanstack/react-query';
-import type { AuthStore } from '#/lib/auth/auth-store';
+import type { AuthStore } from '@/lib/auth/auth-store';
 
 interface MyRouterContext {
   queryClient: QueryClient;

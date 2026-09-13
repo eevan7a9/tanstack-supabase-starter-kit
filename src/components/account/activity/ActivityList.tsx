@@ -4,9 +4,9 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from '#/components/ui/card';
-import type { AccountActivity } from '#/types/account-activity';
-import { cn } from '#/lib/utils';
+} from '@/components/ui/card';
+import type { AccountActivity } from '@/types/account-activity';
+import { cn } from '@/lib/utils';
 import { ActivityItem } from './ActivityItem';
 
 export function ActivityList({

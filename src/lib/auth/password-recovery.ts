@@ -1,4 +1,4 @@
-import { devLogger } from '#/lib/utils';
+import { devLogger } from '@/lib/utils';
 import { createMutableRedirectResponse } from './redirect';
 
 const passwordRecoveryFailurePath = '/auth/forgot-password?recoveryFailed=true';

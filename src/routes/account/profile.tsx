@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ProfileInfo } from '#/components/account/profile/ProfileInfo';
-import { getCurrentProfile } from '#/lib/profile/profile-functions';
+import { ProfileInfo } from '@/components/account/profile/ProfileInfo';
+import { getCurrentProfile } from '@/lib/profile/profile-functions';
 
 export const Route = createFileRoute('/account/profile')({
   loader: () => getCurrentProfile(),

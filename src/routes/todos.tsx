@@ -2,16 +2,16 @@ import { createFileRoute, redirect, useRouter } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { TodosCreate } from '#/components/todos/TodosCreate';
-import { TodosList } from '#/components/todos/TodosList';
-import { getCurrentClaims } from '#/lib/auth/auth-functions';
+import { TodosCreate } from '@/components/todos/TodosCreate';
+import { TodosList } from '@/components/todos/TodosList';
+import { getCurrentClaims } from '@/lib/auth/auth-functions';
 import {
   createCurrentTodo,
   deleteCurrentTodo,
   getCurrentTodos,
   updateCurrentTodoStatus,
-} from '#/lib/todos/todo-functions';
-import type { TodoCreate } from '#/types/todo';
+} from '@/lib/todos/todo-functions';
+import type { TodoCreate } from '@/types/todo';
 
 export const Route = createFileRoute('/todos')({
   beforeLoad: async ({ location }) => {

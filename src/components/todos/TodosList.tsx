@@ -7,11 +7,11 @@ import {
   AlertDialogDescription,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '#/components/ui/alert-dialog';
-import { Button } from '#/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '#/components/ui/card';
-import type { Todo } from '#/types/todo';
-import { cn } from '#/lib/utils';
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import type { Todo } from '@/types/todo';
+import { cn } from '@/lib/utils';
 
 interface TodosListProps {
   todos: Todo[];

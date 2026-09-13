@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { MailCheck } from 'lucide-react';
 
-import { Button } from '#/components/ui/button';
-import { Card, CardContent, CardHeader } from '#/components/ui/card';
-import { getAuthErrorMessage } from '#/lib/auth/auth-error';
-import { useAuth } from '#/lib/auth/use-auth';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { getAuthErrorMessage } from '@/lib/auth/auth-error';
+import { useAuth } from '@/lib/auth/use-auth';
 import { FormErrorMessage } from './FormErrorMessage';
 
 const resendDelayMilliseconds = 60_000;

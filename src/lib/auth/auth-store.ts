@@ -2,16 +2,16 @@ import type { Session } from '@supabase/supabase-js';
 import {
   recordCurrentAccountActivity,
   requestAccountPasswordReset,
-} from '#/lib/account-activity/account-activity-functions';
-import { getSupabaseClient } from '#/lib/supabase/client';
-import type { User } from '#/types/user';
+} from '@/lib/account-activity/account-activity-functions';
+import { getSupabaseClient } from '@/lib/supabase/client';
+import type { User } from '@/types/user';
 import { changePasswordAndRevokeOtherSessions } from './password-change';
 import {
   getGoogleOAuthRedirectUrl,
   getEmailConfirmationRedirectUrl,
   getPasswordRecoveryRedirectUrl,
 } from './redirect';
-import { devLogger } from '#/lib/utils';
+import { devLogger } from '@/lib/utils';
 
 export interface AuthState {
   isLoading: boolean;
