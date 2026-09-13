@@ -23,7 +23,11 @@ import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-pas
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AuthUpdatePasswordRouteImport } from './routes/auth/update-password'
+import { Route as BillingCancelRouteImport } from './routes/billing/cancel'
+import { Route as BillingReturnRouteImport } from './routes/billing/return'
+import { Route as BillingSuccessRouteImport } from './routes/billing/success'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe.webhook'
 import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
 
@@ -97,9 +101,29 @@ const AuthUpdatePasswordRoute = AuthUpdatePasswordRouteImport.update({
   path: '/auth/update-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BillingCancelRoute = BillingCancelRouteImport.update({
+  id: '/billing/cancel',
+  path: '/billing/cancel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingReturnRoute = BillingReturnRouteImport.update({
+  id: '/billing/return',
+  path: '/billing/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillingSuccessRoute = BillingSuccessRouteImport.update({
+  id: '/billing/success',
+  path: '/billing/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
   id: '/demo/tanstack-query',
   path: '/demo/tanstack-query',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe/webhook',
+  path: '/api/stripe/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
@@ -128,7 +152,11 @@ export interface FileRoutesByFullPath {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/auth/update-password': typeof AuthUpdatePasswordRoute
+  '/billing/cancel': typeof BillingCancelRoute
+  '/billing/return': typeof BillingReturnRoute
+  '/billing/success': typeof BillingSuccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
@@ -147,7 +175,11 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/auth/update-password': typeof AuthUpdatePasswordRoute
+  '/billing/cancel': typeof BillingCancelRoute
+  '/billing/return': typeof BillingReturnRoute
+  '/billing/success': typeof BillingSuccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
@@ -167,7 +199,11 @@ export interface FileRoutesById {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/auth/update-password': typeof AuthUpdatePasswordRoute
+  '/billing/cancel': typeof BillingCancelRoute
+  '/billing/return': typeof BillingReturnRoute
+  '/billing/success': typeof BillingSuccessRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
@@ -188,7 +224,11 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/auth/update-password'
+    | '/billing/cancel'
+    | '/billing/return'
+    | '/billing/success'
     | '/demo/tanstack-query'
+    | '/api/stripe/webhook'
     | '/demo/form/address'
     | '/demo/form/simple'
   fileRoutesByTo: FileRoutesByTo
@@ -207,7 +247,11 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/auth/update-password'
+    | '/billing/cancel'
+    | '/billing/return'
+    | '/billing/success'
     | '/demo/tanstack-query'
+    | '/api/stripe/webhook'
     | '/demo/form/address'
     | '/demo/form/simple'
   id:
@@ -226,7 +270,11 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/auth/update-password'
+    | '/billing/cancel'
+    | '/billing/return'
+    | '/billing/success'
     | '/demo/tanstack-query'
+    | '/api/stripe/webhook'
     | '/demo/form/address'
     | '/demo/form/simple'
   fileRoutesById: FileRoutesById
@@ -243,7 +291,11 @@ export interface RootRouteChildren {
   AuthLoginRoute: typeof AuthLoginRoute
   AuthRegisterRoute: typeof AuthRegisterRoute
   AuthUpdatePasswordRoute: typeof AuthUpdatePasswordRoute
+  BillingCancelRoute: typeof BillingCancelRoute
+  BillingReturnRoute: typeof BillingReturnRoute
+  BillingSuccessRoute: typeof BillingSuccessRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
   DemoFormAddressRoute: typeof DemoFormAddressRoute
   DemoFormSimpleRoute: typeof DemoFormSimpleRoute
 }
@@ -348,11 +400,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthUpdatePasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/billing/cancel': {
+      id: '/billing/cancel'
+      path: '/billing/cancel'
+      fullPath: '/billing/cancel'
+      preLoaderRoute: typeof BillingCancelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing/return': {
+      id: '/billing/return'
+      path: '/billing/return'
+      fullPath: '/billing/return'
+      preLoaderRoute: typeof BillingReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/billing/success': {
+      id: '/billing/success'
+      path: '/billing/success'
+      fullPath: '/billing/success'
+      preLoaderRoute: typeof BillingSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/tanstack-query': {
       id: '/demo/tanstack-query'
       path: '/demo/tanstack-query'
       fullPath: '/demo/tanstack-query'
       preLoaderRoute: typeof DemoTanstackQueryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/stripe/webhook': {
+      id: '/api/stripe/webhook'
+      path: '/api/stripe/webhook'
+      fullPath: '/api/stripe/webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/form/address': {
@@ -400,7 +480,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthLoginRoute: AuthLoginRoute,
   AuthRegisterRoute: AuthRegisterRoute,
   AuthUpdatePasswordRoute: AuthUpdatePasswordRoute,
+  BillingCancelRoute: BillingCancelRoute,
+  BillingReturnRoute: BillingReturnRoute,
+  BillingSuccessRoute: BillingSuccessRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
   DemoFormAddressRoute: DemoFormAddressRoute,
   DemoFormSimpleRoute: DemoFormSimpleRoute,
 }

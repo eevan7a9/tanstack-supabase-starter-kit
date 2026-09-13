@@ -120,7 +120,11 @@ export default function ChangePassword({ className }: { className?: string }) {
               ) : null}
             </div>
           ))}
-          <Button type="submit" className="mt-4" disabled={isSubmitting}>
+          <Button
+            type="submit"
+            className="mt-4 cursor-pointer"
+            disabled={isSubmitting}
+          >
             {isSubmitting ? 'Updating...' : 'Change Password'}
           </Button>
         </form>

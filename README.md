@@ -66,8 +66,63 @@ Open [http://localhost:3000](http://localhost:3000).
 | `SUPABASE_SITE_URL`             | Local only        | Supabase Auth site URL                                          |
 | `SUPABASE_SECRET_KEY`           | Feature-dependent | Server-only account activity and optional reset-request logging |
 | `MAX_ACTIVITY_LOGS`             | No                | Activity records retained per user; defaults to `50`            |
+| `APP_URL`                       | Stripe only       | Canonical app origin used for Stripe return URLs                |
+| `STRIPE_SECRET_KEY`             | Stripe only       | Server-only Stripe API key                                      |
+| `STRIPE_WEBHOOK_SECRET`         | Stripe only       | Verifies Stripe webhook signatures                              |
+| `STRIPE_PRICE_PRO_MONTHLY`      | Stripe only       | Stripe Price ID for the Pro monthly plan                        |
+| `STRIPE_PRICE_PREMIUM_MONTHLY`  | Stripe only       | Stripe Price ID for the Premium monthly plan                    |
 
 Keep server-only variables out of `VITE_*` names. `SUPABASE_SECRET_KEY` is needed only for server-side account activity and optional reset-request logging; password-reset emails themselves use the publishable Supabase client credentials.
+
+## Stripe subscriptions
+
+Pricing cards use Stripe Checkout for a first paid subscription and Stripe
+Customer Portal confirmation flows for plan changes. The application never
+handles card data. Before enabling billing, set `APP_URL`,
+`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and both monthly Price IDs in
+`.env` (and in production).
+
+In Stripe Dashboard, configure the Customer Portal to enable payment-method
+updates and invoice history, allow the Pro and Premium prices as subscription
+updates, apply plan changes immediately with prorations, and cancel at period
+end. Add the webhook endpoint `https://your-domain.com/api/stripe/webhook` and
+select:
+
+- `checkout.session.completed`
+- `checkout.session.expired`
+- `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted`
+- `subscription_schedule.created`, `subscription_schedule.updated`, `subscription_schedule.released`, and `subscription_schedule.completed`
+- `invoice.paid` and `invoice.payment_failed`
+
+For local webhook testing, forward Stripe events to
+`http://localhost:3000/api/stripe/webhook` with the Stripe CLI and set the
+reported signing secret as `STRIPE_WEBHOOK_SECRET`. Webhooks remain
+authoritative, while the authenticated Checkout return also performs an
+idempotent synchronization to avoid a webhook/redirect race.
+
+### Local Stripe CLI development
+
+The Stripe CLI can forward test-mode events to your local app, so a Dashboard
+webhook endpoint is not required during development. With the app running on
+port 3000, authenticate and start a listener in a separate terminal:
+
+```bash
+stripe login
+stripe listen --forward-to http://localhost:3000/api/stripe/webhook
+```
+
+The listener prints a temporary `whsec_...` signing secret. Put that value in
+your local `.env` as `STRIPE_WEBHOOK_SECRET`, then restart the app if needed.
+Complete a test Checkout flow to receive real test events, or send a sample
+event with:
+
+```bash
+stripe trigger checkout.session.completed
+```
+
+The CLI secret is only for local forwarding. Production still requires a
+Dashboard webhook endpoint at `https://your-domain.com/api/stripe/webhook` and
+uses that endpoint's separate signing secret.
 
 ## Supabase notes
 
@@ -176,22 +231,30 @@ URIs** table. Do not place `/auth/v1/callback` in the JavaScript origins field.
 
 ## Useful commands
 
-| Command                              | Description                                    |
-| ------------------------------------ | ---------------------------------------------- |
-| `bun run dev`                        | Start the development server on port 3000      |
-| `bun run build`                      | Build for production                           |
-| `bun run preview`                    | Preview the production build locally           |
-| `bun run lint`                       | Run ESLint                                     |
-| `bun run test`                       | Run Vitest tests                               |
-| `bun run format`                     | Format files and apply ESLint fixes            |
-| `bun run check`                      | Check formatting without changing files        |
-| `bun run storybook`                  | Start Storybook on port 6006                   |
-| `bun run build-storybook`            | Build Storybook                                |
-| `bun run generate-routes`            | Regenerate the TanStack route tree             |
-| `bunx supabase status`               | Show local Supabase services and credentials   |
-| `bunx supabase stop`                 | Stop local Supabase services                   |
-| `bunx supabase migration new <name>` | Create a migration                             |
-| `bunx supabase db diff -f <name>`    | Generate a migration from local schema changes |
+| Command                                             | Description                                     | Danger         |
+| --------------------------------------------------- | ----------------------------------------------- | -------------- |
+| `bun run dev`                                       | Start the development server on port 3000       | 🟢 None        |
+| `bun run build`                                     | Build for production                            | 🟢 None        |
+| `bun run preview`                                   | Preview the production build locally            | 🟢 None        |
+| `bun run lint`                                      | Run ESLint                                      | 🟢 None        |
+| `bun run test`                                      | Run Vitest tests                                | 🟢 None        |
+| `bun run format`                                    | Format files and apply ESLint fixes             | 🟡 Low         |
+| `bunx supabase login`                               | Authenticate the Supabase CLI                   | 🟢 None        |
+| `bunx supabase link --project-ref your-project-ref` | Link the local project to a hosted Supabase app | 🟡 Low         |
+| `bunx supabase db push`                             | Push local migrations to the linked project     | 🟠 High        |
+| `bunx supabase db pull`                             | Pull the hosted schema into a migration         | 🟡 Low         |
+| `bunx supabase db diff -f migration_name`           | Create a migration from schema changes          | 🟡 Low         |
+| `bunx supabase db reset`                            | Reset the local database and run migrations     | 🔴 Destructive |
+| `bunx supabase test db`                             | Run database and RLS tests                      | 🟢 None        |
+| `bunx supabase start`                               | Start the local Supabase stack                  | 🟢 None        |
+| `bunx supabase stop`                                | Stop the local Supabase stack                   | 🟡 Low         |
+| `bunx supabase gen types typescript --local`        | Generate TypeScript types from the local schema | 🟡 Low         |
+| `bun run check`                                     | Check formatting without changing files         | 🟢 None        |
+| `bun run storybook`                                 | Start Storybook on port 6006                    | 🟢 None        |
+| `bun run build-storybook`                           | Build Storybook                                 | 🟢 None        |
+| `bun run generate-routes`                           | Regenerate the TanStack route tree              | 🟡 Low         |
+| `bunx supabase status`                              | Show local Supabase services and credentials    | 🟢 None        |
+| `bunx supabase migration new <name>`                | Create a migration                              | 🟡 Low         |
 
 ## Make it your own
 

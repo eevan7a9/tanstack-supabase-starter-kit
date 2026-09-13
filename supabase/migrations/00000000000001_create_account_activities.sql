@@ -8,18 +8,27 @@ create table public.account_activities (
       'logout',
       'password_reset',
       'password_changed',
-      'account_updated'
+      'account_updated',
+      'subscription_created',
+      'subscription_canceled',
+      'subscription_ended',
+      'subscription_updated'
     )
   ),
   metadata jsonb,
   ip_address text,
   user_agent text,
+  source_event_id text,
   is_protected boolean not null default false,
   created_at timestamptz not null default now()
 );
 
 create index account_activities_user_created_idx
   on public.account_activities (user_id, created_at desc, id desc);
+
+create unique index account_activities_source_event_id_idx
+  on public.account_activities (source_event_id)
+  where source_event_id is not null;
 
 alter table public.account_activities enable row level security;
 
@@ -99,6 +108,58 @@ $$;
 revoke execute on function public.record_account_activity(uuid, text, text, integer)
   from public, anon, authenticated;
 grant execute on function public.record_account_activity(uuid, text, text, integer)
+  to service_role;
+
+create or replace function public.record_stripe_account_activity(
+  activity_user_id uuid,
+  activity_type text,
+  activity_description text,
+  activity_source_event_id text,
+  max_activity_logs integer
+)
+returns void
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  effective_max_activity_logs integer;
+begin
+  if max_activity_logs is null or max_activity_logs < 1 then
+    raise exception 'max_activity_logs must be at least 1';
+  end if;
+
+  effective_max_activity_logs := least(max_activity_logs, 1000);
+
+  insert into public.account_activities (
+    user_id,
+    type,
+    metadata,
+    source_event_id
+  )
+  values (
+    activity_user_id,
+    activity_type,
+    jsonb_build_object('description', activity_description),
+    activity_source_event_id
+  )
+  on conflict (source_event_id) where source_event_id is not null do nothing;
+
+  delete from public.account_activities
+  where id in (
+    select id
+    from public.account_activities
+    where user_id = activity_user_id
+      and is_protected = false
+    order by created_at desc, id desc
+    offset effective_max_activity_logs
+  );
+end;
+$$;
+
+revoke execute on function public.record_stripe_account_activity(uuid, text, text, text, integer)
+  from public, anon, authenticated;
+grant execute on function public.record_stripe_account_activity(uuid, text, text, text, integer)
   to service_role;
 
 create or replace function public.log_password_reset_request(

@@ -1,11 +1,11 @@
 import { Crown, Square, Star } from 'lucide-react';
-import { stripePlans } from '@/lib/stripe/plans';
+import { plans } from '@/lib/stripe/plans';
 import type { PricingPlanType } from '@/types/pricing';
 
 export const pricingPlans: PricingPlanType[] = [
   {
-    id: stripePlans.free.id,
-    name: stripePlans.free.name,
+    id: plans.free.id,
+    name: plans.free.name,
     price: '$0',
     features: ['Feature 1', 'Feature 2', 'Feature 3'],
     icon: (
@@ -17,9 +17,9 @@ export const pricingPlans: PricingPlanType[] = [
     ),
   },
   {
-    id: stripePlans.pro.id,
-    name: stripePlans.pro.name,
-    price: `$${stripePlans.pro.monthly?.amount || 0}`,
+    id: plans.pro.id,
+    name: plans.pro.name,
+    price: `$${plans.pro.amount}`,
     features: ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4'],
     icon: (
       <div className="flex justify-center items-center">
@@ -30,9 +30,9 @@ export const pricingPlans: PricingPlanType[] = [
     ),
   },
   {
-    id: stripePlans.premium.id,
-    name: stripePlans.premium.name,
-    price: `$${stripePlans.premium.monthly?.amount || 0}`,
+    id: plans.premium.id,
+    name: plans.premium.name,
+    price: `$${plans.premium.amount}`,
     features: ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4', 'Feature 5'],
     icon: (
       <div className="flex justify-center items-center">

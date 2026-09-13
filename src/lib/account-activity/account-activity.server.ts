@@ -30,6 +30,25 @@ export async function insertAccountActivity(
   if (error) throw error;
 }
 
+export async function insertStripeAccountActivity(
+  userId: string,
+  type: AccountActivityType,
+  description: string,
+  stripeEventId: string,
+) {
+  const supabase = createSupabaseAdminClient();
+
+  const { error } = await supabase.rpc('record_stripe_account_activity', {
+    activity_user_id: userId,
+    activity_type: type,
+    activity_description: description,
+    activity_source_event_id: stripeEventId,
+    max_activity_logs: maxActivityLogs,
+  });
+
+  if (error) throw error;
+}
+
 export async function logPasswordResetRequest(email: string) {
   const supabase = createSupabaseAdminClient();
 

@@ -1,13 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import PricingList from '@/components/pricing/PricingList';
+import { getCurrentSubscription } from '@/lib/subscription/subscription-functions';
 
 export const Route = createFileRoute('/pricing')({
-  loader: () => {},
+  loader: () => getCurrentSubscription(),
   component: PricingPage,
 });
 
 function PricingPage() {
+  const subscription = Route.useLoaderData();
+
   return (
     <main className="grow page-container flex flex-col px-4 pb-8 pt-14 bg-light dark:bg-dark">
       <section className="w-full">
@@ -18,7 +21,10 @@ function PricingPage() {
         </p>
       </section>
 
-      <PricingList className="w-full flex justify-center mt-12" />
+      <PricingList
+        className="mt-12 flex w-full justify-center"
+        subscription={subscription}
+      />
 
       <section className="flex flex-col mt-auto mb-8 items-center gap-6 text-center sm:items-start sm:text-left pt-12">
         <h1 className="max-w-md text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
