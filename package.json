@@ -60,8 +60,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "@vitest/browser-playwright": "^4.1.11",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/browser-playwright": "^4.1.12",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9.20.0",
     "eslint-plugin-storybook": "^10.6.10",
     "playwright": "latest",
@@ -69,8 +69,20 @@
     "storybook": "^10.6.10",
     "supabase": "2.116.0",
     "typescript": "^6.0.2",
-    "vite": "^8.4.2",
-    "vitest": "^4.1.11"
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@vitest/browser": "4.1.12",
+    "cross-spawn": "^7.1.0",
+    "eslint-plugin-import-x": "^4.20.3",
+    "glob": "^14.0.6",
+    "launch-editor": "^2.14.2",
+    "postcss-selector-parser": "^6.1.5",
+    "shell-quote": "^1.11.0",
+    "source-map-js": "^1.2.2",
+    "valibot": "^1.4.2",
+    "ws": "^8.23.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
