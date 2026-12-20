@@ -1,47 +1,59 @@
 # TanStack + Supabase Starter Kit
 
-A full-stack React template built with [TanStack Start](https://tanstack.com/start), [TanStack Router](https://tanstack.com/router), and [Supabase](https://supabase.com/). It provides a practical starting point for authentication, protected application routes, typed server functions, database migrations, and Row Level Security (RLS).
+A full-stack React starter with [TanStack Start](https://tanstack.com/start), [Supabase](https://supabase.com/), and Stripe subscriptions. It includes protected routes, email and Google sign-in, account activity, and realtime notifications. The UI uses Tailwind CSS and TanStack Query.
 
-The template also includes Tailwind CSS, TanStack Query, Storybook, Vitest, and Bun.
+**[Quick start](#quick-start) · [Commands](#useful-commands) · [Environment](#environment-variables) · [Auth](#authentication-redirects) · [Google](#google-social-sign-in) · [Stripe](#stripe-subscriptions) · [Troubleshooting](#troubleshooting)**
 
 ## Quick start
 
-### 1. Install and configure
+Install [Bun](https://bun.sh/) and Node.js 24. Choose a hosted Supabase project or run Supabase locally with Docker.
 
-Prerequisites:
-
-- [Bun](https://bun.sh/)
-- A hosted [Supabase](https://supabase.com/) project, or Docker for local Supabase development
+### 1. Install dependencies
 
 ```bash
 bun install
-cp .env.example .env
+cp -n .env.example .env
 ```
 
-At minimum, set these values in `.env`:
+The `-n` flag preserves an existing `.env` file.
+
+### 2. Choose your Supabase setup
+
+> [!TIP]
+> **Running the app on localhost with a hosted Supabase project?** Follow the hosted instructions. Your `VITE_SUPABASE_URL` determines which setup you need.
+
+#### Hosted Supabase
+
+Set your project URL and publishable key in `.env`.
 
 ```env
-VITE_APP_NAME=My App
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
-The publishable key is intended for browser use. Never expose `SUPABASE_SECRET_KEY`, a service-role key, or any other secret in client-side code.
-
-### 2. Apply the database schema
-
-For a hosted project, link the repository and push its migrations:
+Sign in to the CLI and replace `your-project-ref` with your project reference.
 
 ```bash
+bunx supabase login
 bunx supabase link --project-ref your-project-ref
+```
+
+Confirm the linked project before applying the [migrations](supabase/migrations) to its database.
+
+```bash
 bunx supabase db push
 ```
 
-For local development, make sure Docker is running and start Supabase. Use the URL and publishable key printed by the CLI in `.env`:
+Configure [authentication redirects](#authentication-redirects) in the Supabase Dashboard.
+
+#### Local Supabase with Docker
+
+1. Start Docker and set `SUPABASE_SITE_URL=http://localhost:3000` in `.env`.
+2. Configure [local Google sign-in](#configure-local-supabase) or set `enabled = false` under `[auth.external.google]` in [supabase/config.toml](supabase/config.toml).
+3. Start the local services and copy the API URL and publishable key into `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env`.
 
 ```bash
 bunx supabase start
-bunx supabase db reset
 ```
 
 ### 3. Start the app
@@ -50,120 +62,139 @@ bunx supabase db reset
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open **[localhost:3000](http://localhost:3000)**. For account activity and billing, set the matching [server key](#server-settings). For payments, follow [Stripe subscriptions](#stripe-subscriptions).
+
+## Useful commands
+
+| Development               | Purpose                                    |
+| ------------------------- | ------------------------------------------ |
+| `bun run dev`             | Start the app on port 3000                 |
+| `bun run stripe:listen`   | Forward Stripe events in a second terminal |
+| `bun run storybook`       | Browse components on port 6006             |
+| `bun run generate-routes` | Regenerate the TanStack route tree         |
+| `bun run build`           | Build for production                       |
+| `bun run preview`         | Preview the production build               |
+| `bun run build-storybook` | Build Storybook                            |
+
+| Checks                  | Purpose                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| `bun run check`         | Check formatting without editing files                                           |
+| `bun run format`        | Rewrite files with Prettier and ESLint fixes                                     |
+| `bun run lint`          | Run ESLint                                                                       |
+| `bunx tsc --noEmit`     | Check TypeScript                                                                 |
+| `bun run test`          | Run Vitest unit tests in `src/**/*.test.ts`                                      |
+| `bunx supabase test db` | Run database and RLS tests on the local stack                                    |
+| `bun audit`             | Check locked dependencies for known vulnerabilities separately from installation |
+
+<details>
+<summary><strong>Supabase CLI and migrations</strong></summary>
+
+| Command                                             | Effect                                                        |
+| --------------------------------------------------- | ------------------------------------------------------------- |
+| `bunx supabase start`                               | Start the local stack                                         |
+| `bunx supabase stop`                                | Stop the local stack                                          |
+| `bunx supabase status`                              | Show local services and credentials. Keep the output private. |
+| `bunx supabase login`                               | Authenticate the CLI                                          |
+| `bunx supabase link --project-ref your-project-ref` | Select a hosted project                                       |
+| `bunx supabase migration new <name>`                | Create a migration                                            |
+| `bunx supabase db diff -f migration_name`           | Generate a migration from schema changes                      |
+| `bunx supabase db pull`                             | Pull the hosted schema into a migration                       |
+| `bunx supabase db push`                             | **Apply migrations to the linked project**                    |
+| `bunx supabase gen types typescript --local`        | Print TypeScript types for the local schema                   |
+
+**Warning** — `bunx supabase db reset` deletes local database contents and reapplies migrations.
+
+</details>
+
+<details>
+<summary><strong>Storybook browser tests</strong></summary>
+
+Install Playwright's Chromium and run the separate Storybook test project.
+
+```bash
+bunx playwright install chromium
+bunx vitest run --config vite.config.ts --project storybook
+```
+
+</details>
 
 ## Environment variables
 
-`.env.example` contains the complete list of supported variables.
+Start with [`.env.example`](.env.example). Restart the development server after changing `.env`.
 
-| Variable                        | Required          | Used for                                                        |
-| ------------------------------- | ----------------- | --------------------------------------------------------------- |
-| `VITE_APP_NAME`                 | No                | Application name shown in the UI; defaults to `App Name`        |
-| `VITE_SUPABASE_URL`             | Yes               | Supabase project URL                                            |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Yes               | Browser Supabase client                                         |
-| `SUPABASE_GOOGLE_CLIENT_ID`     | Local only        | Local Supabase Google provider ID                               |
-| `SUPABASE_GOOGLE_CLIENT_SECRET` | Local only        | Local Supabase Google provider secret                           |
-| `SUPABASE_SITE_URL`             | Local only        | Supabase Auth site URL                                          |
-| `SUPABASE_SECRET_KEY`           | Feature-dependent | Server-only account activity and optional reset-request logging |
-| `MAX_ACTIVITY_LOGS`             | No                | Activity records retained per user; defaults to `50`            |
-| `APP_URL`                       | Stripe only       | Canonical app origin used for Stripe return URLs                |
-| `STRIPE_SECRET_KEY`             | Stripe only       | Server-only Stripe API key                                      |
-| `STRIPE_WEBHOOK_SECRET`         | Stripe only       | Verifies Stripe webhook signatures                              |
-| `STRIPE_PRICE_PRO_MONTHLY`      | Stripe only       | Stripe Price ID for the Pro monthly plan                        |
-| `STRIPE_PRICE_PREMIUM_MONTHLY`  | Stripe only       | Stripe Price ID for the Premium monthly plan                    |
+> [!WARNING]
+> `VITE_*` values are visible to the browser. Keep secret keys, service-role credentials, OAuth secrets, and webhook signing secrets server-side.
 
-Keep server-only variables out of `VITE_*` names. `SUPABASE_SECRET_KEY` is needed only for server-side account activity and optional reset-request logging; password-reset emails themselves use the publishable Supabase client credentials.
+### Browser settings
 
-## Stripe subscriptions
+| Variable                        | Purpose                                             |
+| ------------------------------- | --------------------------------------------------- |
+| `VITE_SUPABASE_URL`             | Required project URL for browser and server clients |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Required public key for the same project            |
+| `VITE_APP_NAME`                 | Optional display name, defaults to `App Name`       |
 
-Pricing cards use Stripe Checkout for a first paid subscription and Stripe
-Customer Portal confirmation flows for plan changes. The application never
-handles card data. Before enabling billing, set `APP_URL`,
-`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and both monthly Price IDs in
-`.env` (and in production).
+### Server settings
 
-In Stripe Dashboard, configure the Customer Portal to enable payment-method
-updates and invoice history, allow the Pro and Premium prices as subscription
-updates, apply plan changes immediately with prorations, and cancel at period
-end. Add the webhook endpoint `https://your-domain.com/api/stripe/webhook` and
-select:
+| Variable              | Purpose                                                                    |
+| --------------------- | -------------------------------------------------------------------------- |
+| `SUPABASE_SECRET_KEY` | Required for billing, account activity, and password-reset request logging |
+| `MAX_ACTIVITY_LOGS`   | Maximum non-protected activity records per user, defaults to `50`          |
 
-- `checkout.session.completed`
-- `checkout.session.expired`
-- `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted`
-- `subscription_schedule.created`, `subscription_schedule.updated`, `subscription_schedule.released`, and `subscription_schedule.completed`
-- `invoice.paid` and `invoice.payment_failed`
+Use the secret key from the same project as `VITE_SUPABASE_URL`. For Docker, run `bunx supabase status` to find local credentials. Password-reset emails use the publishable client independently of activity logging.
 
-For local webhook testing, forward Stripe events to
-`http://localhost:3000/api/stripe/webhook` with the Stripe CLI and set the
-reported signing secret as `STRIPE_WEBHOOK_SECRET`. Webhooks remain
-authoritative, while the authenticated Checkout return also performs an
-idempotent synchronization to avoid a webhook/redirect race.
+### Local Supabase CLI settings
 
-### Local Stripe CLI development
+Only the Docker stack reads these values from [supabase/config.toml](supabase/config.toml). For hosted Supabase, configure them in the Dashboard even when the app runs locally.
 
-The Stripe CLI can forward test-mode events to your local app, so a Dashboard
-webhook endpoint is not required during development. With the app running on
-port 3000, authenticate and start a listener in a separate terminal:
+| Variable                        | Purpose                                          |
+| ------------------------------- | ------------------------------------------------ |
+| `SUPABASE_SITE_URL`             | Auth site URL, typically `http://localhost:3000` |
+| `SUPABASE_GOOGLE_CLIENT_ID`     | Google OAuth ID when the provider is enabled     |
+| `SUPABASE_GOOGLE_CLIENT_SECRET` | Google OAuth secret when the provider is enabled |
 
-```bash
-stripe login
-stripe listen --forward-to http://localhost:3000/api/stripe/webhook
-```
+### Stripe settings
 
-The listener prints a temporary `whsec_...` signing secret. Put that value in
-your local `.env` as `STRIPE_WEBHOOK_SECRET`, then restart the app if needed.
-Complete a test Checkout flow to receive real test events, or send a sample
-event with:
+Billing requires the [Supabase server key](#server-settings). Only `STRIPE_FORWARD_URL` is optional in this table.
 
-```bash
-stripe trigger checkout.session.completed
-```
-
-The CLI secret is only for local forwarding. Production still requires a
-Dashboard webhook endpoint at `https://your-domain.com/api/stripe/webhook` and
-uses that endpoint's separate signing secret.
-
-## Supabase notes
-
-- The migrations include grants, RLS policies, and database tests for profiles, todos, account activity, and notifications.
-- Run `bunx supabase test db` against the local stack to verify database and RLS behavior.
-- Notifications use private per-user Realtime Broadcast channels. In the Supabase dashboard, keep Realtime enabled and configure channel access to match your deployment’s security requirements.
-- When adding a table, define least-privilege grants, enable RLS, add policies, and add database tests.
-- See [Authentication redirects](#authentication-redirects) below for the required hosted and local Supabase settings.
+| Variable                       | Purpose                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| `APP_URL`                      | Public app origin for Checkout and Customer Portal returns                         |
+| `STRIPE_SECRET_KEY`            | Stripe API secret key                                                              |
+| `STRIPE_WEBHOOK_SECRET`        | Signing secret for the active listener or deployed endpoint                        |
+| `STRIPE_PRICE_PRO_MONTHLY`     | Monthly Pro Price ID                                                               |
+| `STRIPE_PRICE_PREMIUM_MONTHLY` | Monthly Premium Price ID                                                           |
+| `STRIPE_FORWARD_URL`           | Optional override for `bun run stripe:listen`, defaults to `http://localhost:3000` |
 
 ## Authentication redirects
 
-The app has two auth callback routes:
+| App route        | Purpose                            |
+| ---------------- | ---------------------------------- |
+| `/auth/confirm`  | Signup email confirmation          |
+| `/auth/callback` | Password recovery and Google OAuth |
 
-- `/auth/confirm` handles signup email confirmation.
-- `/auth/callback` handles password-reset links and Google OAuth callbacks.
+**Hosted Supabase** — Open **Authentication → URL Configuration** in the Dashboard. Set **Site URL** to your primary app origin and add the relevant **Redirect URLs**.
 
-Choose the configuration that matches the Supabase instance in your `.env`:
+| App environment | Redirect URLs                                                                      |
+| --------------- | ---------------------------------------------------------------------------------- |
+| Development     | `http://localhost:3000/auth/*` and `http://127.0.0.1:3000/auth/*`                  |
+| Production      | `https://your-domain.com/auth/confirm` and `https://your-domain.com/auth/callback` |
 
-- **Hosted Supabase:** Configure redirect URLs in Supabase Dashboard → **Authentication → URL Configuration**. When running this app locally against the hosted project, add `http://localhost:3000/auth/*` and `http://127.0.0.1:3000/auth/*`. For production, add exact URLs such as `https://your-domain/auth/confirm` and `https://your-domain/auth/callback`.
-- **Local Supabase:** The local wildcard patterns are already in `supabase/config.toml` and are applied when you run `bunx supabase start`.
+**Local Supabase** — Both development patterns are already in [supabase/config.toml](supabase/config.toml). Local emails go to the stack's inbox service.
 
-For hosted Supabase, configure an email provider/SMTP service before testing auth emails in production. Local Supabase sends emails to its local inbox service. The production Site URL should be your primary production app URL; redirect URLs are still required for the callback routes above.
+Keep the default `{{ .ConfirmationURL }}` flow in confirmation and recovery email templates. Configure SMTP for production auth emails.
 
 ## Google social sign-in
 
-This starter supports Google sign-in from both the login and registration
-screens. Google always redirects to Supabase first; Supabase then redirects to
-this app's `/auth/callback` route to finish the PKCE session exchange.
+Google redirects to Supabase first. Supabase then returns the browser to `/auth/callback` to finish the PKCE session exchange.
 
-> **Which setup applies?** `VITE_SUPABASE_URL` determines the Supabase
-> instance used by the app. If it points to a hosted project, complete the
-> hosted setup below even when the app itself runs on `localhost`.
-
-### 1. Create a Google OAuth client
+### Create a Google OAuth client
 
 In Google Cloud Console, configure the OAuth consent screen, then create an
 OAuth client of type **Web application**. If the consent screen is in testing,
 add each developer/tester as a test user.
 
 Under **Authorized JavaScript origins**, add the origins where the browser runs
-the app. Origins must not contain a path or trailing slash:
+the app. Omit paths and trailing slashes.
 
 | Environment | Authorized JavaScript origin |
 | ----------- | ---------------------------- |
@@ -171,39 +202,23 @@ the app. Origins must not contain a path or trailing slash:
 | Local IP    | `http://127.0.0.1:3000`      |
 | Production  | `https://your-domain.com`    |
 
-Under **Authorized redirect URIs**, add the Supabase Auth callback—not the app
-callback route:
+Under **Authorized redirect URIs**, add the Supabase Auth callback for your project.
 
 | Supabase instance | Authorized redirect URI                              |
 | ----------------- | ---------------------------------------------------- |
 | Hosted            | `https://<project-ref>.supabase.co/auth/v1/callback` |
 | Local             | `http://127.0.0.1:54321/auth/v1/callback`            |
 
-Copy the resulting Client ID and Client Secret. Keep the secret server-side;
-never add it to a `VITE_*` variable.
+Copy the resulting Client ID and Client Secret. Keep the secret server-side. Never add it to a `VITE_*` variable.
 
-### 2. Configure hosted Supabase
+### Configure hosted Supabase
 
-In Supabase Dashboard → **Authentication → Providers → Google**, enable Google
-and paste the Client ID and Client Secret from Google Cloud.
+In **Authentication → Providers → Google**, enable Google and paste the Client ID and Client Secret. Check your [authentication redirects](#authentication-redirects).
 
-Then open Supabase Dashboard → **Authentication → URL Configuration**:
-
-- Set **Site URL** to the primary app URL, such as `http://localhost:3000` for
-  local development or `https://your-domain.com` in production.
-- Add the app callbacks to **Redirect URLs**:
-  - `http://localhost:3000/auth/callback`
-  - `http://127.0.0.1:3000/auth/callback`
-  - `https://your-domain.com/auth/callback`
-
-Also allow `/auth/confirm` if you use email signup confirmation. The wildcard
-patterns in [Authentication redirects](#authentication-redirects) cover both
-app callback routes for local development.
-
-### 3. Configure local Supabase
+### Configure local Supabase
 
 The local Google provider is enabled in `supabase/config.toml`. Before starting
-the local stack, set these values in your local environment:
+the local stack, add these values to `.env`.
 
 ```env
 SUPABASE_GOOGLE_CLIENT_ID=your-google-client-id
@@ -211,8 +226,7 @@ SUPABASE_GOOGLE_CLIENT_SECRET=your-google-client-secret
 SUPABASE_SITE_URL=http://localhost:3000
 ```
 
-Start the stack after updating the values. If it is already running, stop it
-first so the provider configuration is reloaded:
+Run `bunx supabase start` for the first launch. To reload an existing stack, run both commands.
 
 ```bash
 bunx supabase stop
@@ -229,52 +243,103 @@ If Google reports an invalid origin, check the **Authorized JavaScript origins**
 table. If it reports a redirect URI mismatch, check the **Authorized redirect
 URIs** table. Do not place `/auth/v1/callback` in the JavaScript origins field.
 
-## Useful commands
+## Stripe subscriptions
 
-| Command                                             | Description                                     | Danger         |
-| --------------------------------------------------- | ----------------------------------------------- | -------------- |
-| `bun run dev`                                       | Start the development server on port 3000       | 🟢 None        |
-| `bun run build`                                     | Build for production                            | 🟢 None        |
-| `bun run preview`                                   | Preview the production build locally            | 🟢 None        |
-| `bun run lint`                                      | Run ESLint                                      | 🟢 None        |
-| `bun run test`                                      | Run Vitest tests                                | 🟢 None        |
-| `bun run format`                                    | Format files and apply ESLint fixes             | 🟡 Low         |
-| `bunx supabase login`                               | Authenticate the Supabase CLI                   | 🟢 None        |
-| `bunx supabase link --project-ref your-project-ref` | Link the local project to a hosted Supabase app | 🟡 Low         |
-| `bunx supabase db push`                             | Push local migrations to the linked project     | 🟠 High        |
-| `bunx supabase db pull`                             | Pull the hosted schema into a migration         | 🟡 Low         |
-| `bunx supabase db diff -f migration_name`           | Create a migration from schema changes          | 🟡 Low         |
-| `bunx supabase db reset`                            | Reset the local database and run migrations     | 🔴 Destructive |
-| `bunx supabase test db`                             | Run database and RLS tests                      | 🟢 None        |
-| `bunx supabase start`                               | Start the local Supabase stack                  | 🟢 None        |
-| `bunx supabase stop`                                | Stop the local Supabase stack                   | 🟡 Low         |
-| `bunx supabase gen types typescript --local`        | Generate TypeScript types from the local schema | 🟡 Low         |
-| `bun run check`                                     | Check formatting without changing files         | 🟢 None        |
-| `bun run storybook`                                 | Start Storybook on port 6006                    | 🟢 None        |
-| `bun run build-storybook`                           | Build Storybook                                 | 🟢 None        |
-| `bun run generate-routes`                           | Regenerate the TanStack route tree              | 🟡 Low         |
-| `bunx supabase status`                              | Show local Supabase services and credentials    | 🟢 None        |
-| `bunx supabase migration new <name>`                | Create a migration                              | 🟡 Low         |
+First-time subscribers use Stripe Checkout. Plan changes and cancellations use the Customer Portal. Stripe handles card data.
+
+### Configure billing
+
+1. Set the [Stripe settings](#stripe-settings) for your environment. Use test credentials and test prices for local development.
+2. In the Customer Portal, enable payment-method updates and invoice history. Allow both monthly prices, immediate prorated changes, and cancellation at period end.
+3. Choose the signing secret for your environment below. Webhooks keep subscriptions in sync. The authenticated Checkout return also synchronizes the subscription if the redirect arrives first.
+
+### Local Stripe CLI development
+
+Start the app, then sign in with the Stripe CLI in a separate terminal.
+
+```bash
+stripe login
+```
+
+**Option A · Project script**
+
+```bash
+bun run stripe:listen
+```
+
+**Option B · Manual Stripe CLI command**
+
+```bash
+stripe listen --all-snapshot --forward-to http://localhost:3000/api/stripe/webhook
+```
+
+For a different port, override the script's forwarding origin without a trailing slash. `APP_URL` controls browser returns independently.
+
+```bash
+STRIPE_FORWARD_URL=http://localhost:3001 bun run stripe:listen
+```
+
+Keep the listener running. Copy its `whsec_…` value into `STRIPE_WEBHOOK_SECRET` in your local `.env` and restart the app. Local forwarding works without a Dashboard webhook endpoint.
+
+Complete a test Checkout through the app and verify both the subscription and the webhook response. To check delivery alone, send a sample event.
+
+```bash
+stripe trigger checkout.session.completed
+```
+
+The sample may lack the subscription metadata and prices used by this app.
+
+### Production webhooks
+
+Register `https://your-domain.com/api/stripe/webhook` in Stripe Dashboard. Use **that endpoint's signing secret** in production. Select these events.
+
+| Resource     | Events                                                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Checkout     | `checkout.session.completed`, `checkout.session.expired`                                                                              |
+| Subscription | `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`                                     |
+| Schedule     | `subscription_schedule.created`, `subscription_schedule.updated`, `subscription_schedule.released`, `subscription_schedule.completed` |
+| Invoice      | `invoice.paid`, `invoice.payment_failed`                                                                                              |
+
+The locked Stripe SDK (23.4.0) defaults to `2026-12-16.endive` for API requests. Webhook endpoint versions are configured separately. Test billing flows when updating either version.
+
+## Troubleshooting
+
+Check the **app terminal** (`bun run dev`) or deployment logs for server and admin failures. Browser Supabase requests log to the **browser console**. The **Stripe CLI terminal** shows forwarded events and HTTP statuses.
+
+| Symptom                                       | What to check                                                                                                                                                                      |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase returns `401`                        | Verify that the URL and key belong to the same project. Check the session for authenticated calls.                                                                                 |
+| `Supabase connection failed`                  | Check the URL, network, and local stack status. `ECONNREFUSED` can indicate a stopped service.                                                                                     |
+| Google redirect mismatch                      | Compare the Supabase callback URI with [Google's redirect settings](#create-a-google-oauth-client).                                                                                |
+| Stripe webhook returns `400`                  | Check the app log for configuration, signature, or processing errors. For signature failures, compare the active listener secret with `STRIPE_WEBHOOK_SECRET` and restart the app. |
+| Stripe says cancellation is already scheduled | Check the subscription in Stripe and the delivery of `customer.subscription.updated` before trying again. Updating a secret does not replay past events.                           |
+
+## Supabase notes
+
+- [Database tests](supabase/tests) cover profiles, todos, account activity, notifications, and Stripe billing.
+- Notifications use private per-user Realtime Broadcast channels. Enable Realtime and review channel access for your deployment.
+- For each new table, use migrations, grant minimum privileges, enable Row Level Security (RLS), add policies and tests, and regenerate database types.
 
 ## Make it your own
 
-After creating a repository from this template:
-
-1. Update the app name, logo, metadata, and links.
-2. Remove demo routes and components you do not need.
-3. Replace the example domain models and migrations with your own schema.
-4. Review authentication providers, email templates, and redirect URLs in Supabase. Keep the confirmation and recovery email templates on their default `{{ .ConfirmationURL }}` flow. Allow the local `http://localhost:3000/auth/*` and `http://127.0.0.1:3000/auth/*` patterns from `supabase/config.toml`, plus exact production `https://your-domain/auth/confirm` and `https://your-domain/auth/callback` URLs.
-5. Configure production environment variables and deployment settings.
-6. Run `bun run format`, `bun run lint`, `bun run test`, and `bun run build` before shipping.
+- [ ] Update the app name, logo, metadata, and links.
+- [ ] Remove unused demo routes and components. Adapt the models and migrations to your schema.
+- [ ] Review auth providers, email templates, and [redirect URLs](#authentication-redirects).
+- [ ] Configure production environment variables and deployment settings.
+- [ ] Run `bun run format`, `bun run lint`, `bun run test`, and `bun run build`.
 
 ## Project structure
 
-- `src/routes` — TanStack file-based routes
-- `src/components` — reusable UI and feature components
-- `src/lib/auth` — authentication state and route helpers
-- `src/lib/supabase` — browser, server, and admin Supabase clients
-- `supabase/migrations` — schema, grants, triggers, and RLS policies
-- `supabase/tests` — database and RLS tests
+| Directory                                      | Contents                                                 |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| [`src/routes`](src/routes)                     | TanStack file-based routes                               |
+| [`src/components`](src/components)             | Shared UI and feature components                         |
+| [`src/lib/auth`](src/lib/auth)                 | Authentication state and route helpers                   |
+| [`src/lib/supabase`](src/lib/supabase)         | Browser, server, and admin clients plus error logging    |
+| [`src/lib/stripe`](src/lib/stripe)             | Stripe client and plan configuration                     |
+| [`src/lib/subscription`](src/lib/subscription) | Billing functions, webhook processing, and error logging |
+| [`supabase/migrations`](supabase/migrations)   | Schema, grants, triggers, and RLS policies               |
+| [`supabase/tests`](supabase/tests)             | Database and RLS tests                                   |
 
 ## Learn more
 

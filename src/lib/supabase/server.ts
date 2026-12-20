@@ -4,36 +4,40 @@ import {
   setCookie,
   setResponseHeader,
 } from '@tanstack/react-start/server';
+import { initializeSupabaseClient } from './error-logging';
 
 export function createSupabaseServerClient() {
   // Vite loads VITE_* values into import.meta.env. Keep the process.env
   // fallback for deployments that provide the public values at runtime.
-  const url =
+  const supabaseUrl =
     import.meta.env.VITE_SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
-  const key =
+  const publishableKey =
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
     process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-  if (!url || !key) {
-    throw new Error('Missing Supabase server environment variables.');
-  }
-
-  return createServerClient(url, key, {
-    cookies: {
-      getAll() {
-        return Object.entries(getCookies()).map(([name, value]) => ({
-          name,
-          value,
-        }));
-      },
-      setAll(cookies, headers) {
-        cookies.forEach(({ name, value, options }) => {
-          setCookie(name, value, options);
-        });
-        Object.entries(headers).forEach(([name, value]) => {
-          setResponseHeader(name, value);
-        });
-      },
-    },
-  });
+  return initializeSupabaseClient(
+    'server',
+    supabaseUrl,
+    publishableKey,
+    (url, key, global) =>
+      createServerClient(url, key, {
+        global,
+        cookies: {
+          getAll() {
+            return Object.entries(getCookies()).map(([name, value]) => ({
+              name,
+              value,
+            }));
+          },
+          setAll(cookies, headers) {
+            cookies.forEach(({ name, value, options }) => {
+              setCookie(name, value, options);
+            });
+            Object.entries(headers).forEach(([name, value]) => {
+              setResponseHeader(name, value);
+            });
+          },
+        },
+      }),
+  );
 }
