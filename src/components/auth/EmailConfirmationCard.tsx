@@ -59,7 +59,7 @@ export function EmailConfirmationCard({
           Check your inbox
         </h1>
       </CardHeader>
-      <CardContent className="space-y-5 text-center">
+      <CardContent className="flex flex-col gap-5 text-center">
         <p className="m-0 text-(--sea-ink-soft)">
           We sent confirmation instructions to {email}.
         </p>

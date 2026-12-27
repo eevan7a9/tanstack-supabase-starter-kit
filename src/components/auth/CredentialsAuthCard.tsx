@@ -137,54 +137,58 @@ export function CredentialsAuthCard({
         </h1>
       </CardHeader>
       <CardContent>
-        {notice ? (
-          <p
-            role="status"
-            className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800"
+        <div className="flex flex-col gap-4">
+          {notice ? (
+            <p
+              role="status"
+              className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800"
+            >
+              {notice}
+            </p>
+          ) : null}
+          {error ? <FormErrorMessage message={error} /> : null}
+          <form
+            className="space-y-5"
+            onSubmit={(event) => {
+              event.preventDefault();
+              form.handleSubmit();
+            }}
           >
-            {notice}
-          </p>
-        ) : null}
-        {error ? <FormErrorMessage message={error} /> : null}
-        <form
-          className="space-y-5"
-          onSubmit={(event) => {
-            event.preventDefault();
-            form.handleSubmit();
-          }}
-        >
-          {credentialFields[mode].map((fieldConfig) => (
-            <form.Field key={fieldConfig.name} name={fieldConfig.name}>
-              {(field) => (
-                <div className="space-y-2">
-                  <Label
-                    htmlFor={field.name}
-                    className="font-semibold text-(--sea-ink)"
-                  >
-                    {fieldConfig.label}
-                  </Label>
-                  <Input
-                    id={field.name}
-                    name={field.name}
-                    type={fieldConfig.type}
-                    autoComplete={fieldConfig.autocomplete}
-                    placeholder={fieldConfig.placeholder}
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    onChange={(event) => field.handleChange(event.target.value)}
-                  />
-                </div>
-              )}
-            </form.Field>
-          ))}
-          <Button
-            type="submit"
-            className="h-11 w-full text-base"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Please wait…' : isLogin ? 'Login' : 'Register'}
-          </Button>
-        </form>
+            {credentialFields[mode].map((fieldConfig) => (
+              <form.Field key={fieldConfig.name} name={fieldConfig.name}>
+                {(field) => (
+                  <div className="space-y-2">
+                    <Label
+                      htmlFor={field.name}
+                      className="font-semibold text-(--sea-ink)"
+                    >
+                      {fieldConfig.label}
+                    </Label>
+                    <Input
+                      id={field.name}
+                      name={field.name}
+                      type={fieldConfig.type}
+                      autoComplete={fieldConfig.autocomplete}
+                      placeholder={fieldConfig.placeholder}
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(event) =>
+                        field.handleChange(event.target.value)
+                      }
+                    />
+                  </div>
+                )}
+              </form.Field>
+            ))}
+            <Button
+              type="submit"
+              className="h-11 w-full text-base"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Please wait…' : isLogin ? 'Login' : 'Register'}
+            </Button>
+          </form>
+        </div>
         <div className="my-6 flex items-center gap-3 text-sm text-(--sea-ink-soft)">
           <Separator className="flex-1" />
           <span>or</span>

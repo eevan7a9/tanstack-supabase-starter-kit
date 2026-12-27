@@ -18,7 +18,7 @@ export function UpdatePasswordForm() {
   return (
     <AuthCard title="Choose a new password">
       <form
-        className="space-y-5"
+        className="flex flex-col gap-5"
         onSubmit={async (event) => {
           event.preventDefault();
           if (isSubmitting) return;

@@ -8,207 +8,207 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AccountRouteRouteImport } from './routes/account/route'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as TodosRouteImport } from './routes/todos'
-import { Route as AccountActivityRouteImport } from './routes/account/activity'
-import { Route as AccountProfileRouteImport } from './routes/account/profile'
-import { Route as AccountSettingsRouteImport } from './routes/account/settings'
-import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
-import { Route as AuthConfirmRouteImport } from './routes/auth/confirm'
-import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password'
-import { Route as AuthLoginRouteImport } from './routes/auth/login'
-import { Route as AuthRegisterRouteImport } from './routes/auth/register'
-import { Route as AuthUpdatePasswordRouteImport } from './routes/auth/update-password'
-import { Route as BillingCancelRouteImport } from './routes/billing/cancel'
-import { Route as BillingReturnRouteImport } from './routes/billing/return'
-import { Route as BillingSuccessRouteImport } from './routes/billing/success'
-import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
-import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe.webhook'
-import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
-import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
+import { Route as rootRouteImport } from './routes/__root';
+import { Route as IndexRouteImport } from './routes/index';
+import { Route as AboutRouteImport } from './routes/about';
+import { Route as AccountRouteRouteImport } from './routes/account/route';
+import { Route as PricingRouteImport } from './routes/pricing';
+import { Route as TodosRouteImport } from './routes/todos';
+import { Route as AccountActivityRouteImport } from './routes/account/activity';
+import { Route as AccountProfileRouteImport } from './routes/account/profile';
+import { Route as AccountSettingsRouteImport } from './routes/account/settings';
+import { Route as AuthCallbackRouteImport } from './routes/auth/callback';
+import { Route as AuthConfirmRouteImport } from './routes/auth/confirm';
+import { Route as AuthForgotPasswordRouteImport } from './routes/auth/forgot-password';
+import { Route as AuthLoginRouteImport } from './routes/auth/login';
+import { Route as AuthRegisterRouteImport } from './routes/auth/register';
+import { Route as AuthUpdatePasswordRouteImport } from './routes/auth/update-password';
+import { Route as BillingCancelRouteImport } from './routes/billing/cancel';
+import { Route as BillingReturnRouteImport } from './routes/billing/return';
+import { Route as BillingSuccessRouteImport } from './routes/billing/success';
+import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query';
+import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe.webhook';
+import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address';
+import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AccountRouteRoute = AccountRouteRouteImport.update({
   id: '/account',
   path: '/account',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const TodosRoute = TodosRouteImport.update({
   id: '/todos',
   path: '/todos',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AccountActivityRoute = AccountActivityRouteImport.update({
   id: '/activity',
   path: '/activity',
   getParentRoute: () => AccountRouteRoute,
-} as any)
+} as any);
 const AccountProfileRoute = AccountProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => AccountRouteRoute,
-} as any)
+} as any);
 const AccountSettingsRoute = AccountSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AccountRouteRoute,
-} as any)
+} as any);
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthConfirmRoute = AuthConfirmRouteImport.update({
   id: '/auth/confirm',
   path: '/auth/confirm',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
   id: '/auth/forgot-password',
   path: '/auth/forgot-password',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/auth/login',
   path: '/auth/login',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
   id: '/auth/register',
   path: '/auth/register',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthUpdatePasswordRoute = AuthUpdatePasswordRouteImport.update({
   id: '/auth/update-password',
   path: '/auth/update-password',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const BillingCancelRoute = BillingCancelRouteImport.update({
   id: '/billing/cancel',
   path: '/billing/cancel',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const BillingReturnRoute = BillingReturnRouteImport.update({
   id: '/billing/return',
   path: '/billing/return',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const BillingSuccessRoute = BillingSuccessRouteImport.update({
   id: '/billing/success',
   path: '/billing/success',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
   id: '/demo/tanstack-query',
   path: '/demo/tanstack-query',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
   id: '/api/stripe/webhook',
   path: '/api/stripe/webhook',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
   id: '/demo/form/address',
   path: '/demo/form/address',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DemoFormSimpleRoute = DemoFormSimpleRouteImport.update({
   id: '/demo/form/simple',
   path: '/demo/form/simple',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/account': typeof AccountRouteRouteWithChildren
-  '/about': typeof AboutRoute
-  '/pricing': typeof PricingRoute
-  '/todos': typeof TodosRoute
-  '/account/activity': typeof AccountActivityRoute
-  '/account/profile': typeof AccountProfileRoute
-  '/account/settings': typeof AccountSettingsRoute
-  '/auth/callback': typeof AuthCallbackRoute
-  '/auth/confirm': typeof AuthConfirmRoute
-  '/auth/forgot-password': typeof AuthForgotPasswordRoute
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/auth/update-password': typeof AuthUpdatePasswordRoute
-  '/billing/cancel': typeof BillingCancelRoute
-  '/billing/return': typeof BillingReturnRoute
-  '/billing/success': typeof BillingSuccessRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
-  '/demo/form/address': typeof DemoFormAddressRoute
-  '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/': typeof IndexRoute;
+  '/account': typeof AccountRouteRouteWithChildren;
+  '/about': typeof AboutRoute;
+  '/pricing': typeof PricingRoute;
+  '/todos': typeof TodosRoute;
+  '/account/activity': typeof AccountActivityRoute;
+  '/account/profile': typeof AccountProfileRoute;
+  '/account/settings': typeof AccountSettingsRoute;
+  '/auth/callback': typeof AuthCallbackRoute;
+  '/auth/confirm': typeof AuthConfirmRoute;
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute;
+  '/auth/login': typeof AuthLoginRoute;
+  '/auth/register': typeof AuthRegisterRoute;
+  '/auth/update-password': typeof AuthUpdatePasswordRoute;
+  '/billing/cancel': typeof BillingCancelRoute;
+  '/billing/return': typeof BillingReturnRoute;
+  '/billing/success': typeof BillingSuccessRoute;
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute;
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute;
+  '/demo/form/address': typeof DemoFormAddressRoute;
+  '/demo/form/simple': typeof DemoFormSimpleRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/account': typeof AccountRouteRouteWithChildren
-  '/about': typeof AboutRoute
-  '/pricing': typeof PricingRoute
-  '/todos': typeof TodosRoute
-  '/account/activity': typeof AccountActivityRoute
-  '/account/profile': typeof AccountProfileRoute
-  '/account/settings': typeof AccountSettingsRoute
-  '/auth/callback': typeof AuthCallbackRoute
-  '/auth/confirm': typeof AuthConfirmRoute
-  '/auth/forgot-password': typeof AuthForgotPasswordRoute
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/auth/update-password': typeof AuthUpdatePasswordRoute
-  '/billing/cancel': typeof BillingCancelRoute
-  '/billing/return': typeof BillingReturnRoute
-  '/billing/success': typeof BillingSuccessRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
-  '/demo/form/address': typeof DemoFormAddressRoute
-  '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/': typeof IndexRoute;
+  '/account': typeof AccountRouteRouteWithChildren;
+  '/about': typeof AboutRoute;
+  '/pricing': typeof PricingRoute;
+  '/todos': typeof TodosRoute;
+  '/account/activity': typeof AccountActivityRoute;
+  '/account/profile': typeof AccountProfileRoute;
+  '/account/settings': typeof AccountSettingsRoute;
+  '/auth/callback': typeof AuthCallbackRoute;
+  '/auth/confirm': typeof AuthConfirmRoute;
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute;
+  '/auth/login': typeof AuthLoginRoute;
+  '/auth/register': typeof AuthRegisterRoute;
+  '/auth/update-password': typeof AuthUpdatePasswordRoute;
+  '/billing/cancel': typeof BillingCancelRoute;
+  '/billing/return': typeof BillingReturnRoute;
+  '/billing/success': typeof BillingSuccessRoute;
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute;
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute;
+  '/demo/form/address': typeof DemoFormAddressRoute;
+  '/demo/form/simple': typeof DemoFormSimpleRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/account': typeof AccountRouteRouteWithChildren
-  '/about': typeof AboutRoute
-  '/pricing': typeof PricingRoute
-  '/todos': typeof TodosRoute
-  '/account/activity': typeof AccountActivityRoute
-  '/account/profile': typeof AccountProfileRoute
-  '/account/settings': typeof AccountSettingsRoute
-  '/auth/callback': typeof AuthCallbackRoute
-  '/auth/confirm': typeof AuthConfirmRoute
-  '/auth/forgot-password': typeof AuthForgotPasswordRoute
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/auth/update-password': typeof AuthUpdatePasswordRoute
-  '/billing/cancel': typeof BillingCancelRoute
-  '/billing/return': typeof BillingReturnRoute
-  '/billing/success': typeof BillingSuccessRoute
-  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
-  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
-  '/demo/form/address': typeof DemoFormAddressRoute
-  '/demo/form/simple': typeof DemoFormSimpleRoute
+  __root__: typeof rootRouteImport;
+  '/': typeof IndexRoute;
+  '/account': typeof AccountRouteRouteWithChildren;
+  '/about': typeof AboutRoute;
+  '/pricing': typeof PricingRoute;
+  '/todos': typeof TodosRoute;
+  '/account/activity': typeof AccountActivityRoute;
+  '/account/profile': typeof AccountProfileRoute;
+  '/account/settings': typeof AccountSettingsRoute;
+  '/auth/callback': typeof AuthCallbackRoute;
+  '/auth/confirm': typeof AuthConfirmRoute;
+  '/auth/forgot-password': typeof AuthForgotPasswordRoute;
+  '/auth/login': typeof AuthLoginRoute;
+  '/auth/register': typeof AuthRegisterRoute;
+  '/auth/update-password': typeof AuthUpdatePasswordRoute;
+  '/billing/cancel': typeof BillingCancelRoute;
+  '/billing/return': typeof BillingReturnRoute;
+  '/billing/success': typeof BillingSuccessRoute;
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute;
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute;
+  '/demo/form/address': typeof DemoFormAddressRoute;
+  '/demo/form/simple': typeof DemoFormSimpleRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
     | '/account'
@@ -230,8 +230,8 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/api/stripe/webhook'
     | '/demo/form/address'
-    | '/demo/form/simple'
-  fileRoutesByTo: FileRoutesByTo
+    | '/demo/form/simple';
+  fileRoutesByTo: FileRoutesByTo;
   to:
     | '/'
     | '/account'
@@ -253,7 +253,7 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/api/stripe/webhook'
     | '/demo/form/address'
-    | '/demo/form/simple'
+    | '/demo/form/simple';
   id:
     | '__root__'
     | '/'
@@ -276,197 +276,197 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/api/stripe/webhook'
     | '/demo/form/address'
-    | '/demo/form/simple'
-  fileRoutesById: FileRoutesById
+    | '/demo/form/simple';
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AccountRouteRoute: typeof AccountRouteRouteWithChildren
-  AboutRoute: typeof AboutRoute
-  PricingRoute: typeof PricingRoute
-  TodosRoute: typeof TodosRoute
-  AuthCallbackRoute: typeof AuthCallbackRoute
-  AuthConfirmRoute: typeof AuthConfirmRoute
-  AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
-  AuthLoginRoute: typeof AuthLoginRoute
-  AuthRegisterRoute: typeof AuthRegisterRoute
-  AuthUpdatePasswordRoute: typeof AuthUpdatePasswordRoute
-  BillingCancelRoute: typeof BillingCancelRoute
-  BillingReturnRoute: typeof BillingReturnRoute
-  BillingSuccessRoute: typeof BillingSuccessRoute
-  DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
-  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
-  DemoFormAddressRoute: typeof DemoFormAddressRoute
-  DemoFormSimpleRoute: typeof DemoFormSimpleRoute
+  IndexRoute: typeof IndexRoute;
+  AccountRouteRoute: typeof AccountRouteRouteWithChildren;
+  AboutRoute: typeof AboutRoute;
+  PricingRoute: typeof PricingRoute;
+  TodosRoute: typeof TodosRoute;
+  AuthCallbackRoute: typeof AuthCallbackRoute;
+  AuthConfirmRoute: typeof AuthConfirmRoute;
+  AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute;
+  AuthLoginRoute: typeof AuthLoginRoute;
+  AuthRegisterRoute: typeof AuthRegisterRoute;
+  AuthUpdatePasswordRoute: typeof AuthUpdatePasswordRoute;
+  BillingCancelRoute: typeof BillingCancelRoute;
+  BillingReturnRoute: typeof BillingReturnRoute;
+  BillingSuccessRoute: typeof BillingSuccessRoute;
+  DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute;
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute;
+  DemoFormAddressRoute: typeof DemoFormAddressRoute;
+  DemoFormSimpleRoute: typeof DemoFormSimpleRoute;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/';
+      path: '/';
+      fullPath: '/';
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/about';
+      path: '/about';
+      fullPath: '/about';
+      preLoaderRoute: typeof AboutRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/account';
+      path: '/account';
+      fullPath: '/account';
+      preLoaderRoute: typeof AccountRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/pricing';
+      path: '/pricing';
+      fullPath: '/pricing';
+      preLoaderRoute: typeof PricingRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/todos': {
-      id: '/todos'
-      path: '/todos'
-      fullPath: '/todos'
-      preLoaderRoute: typeof TodosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/todos';
+      path: '/todos';
+      fullPath: '/todos';
+      preLoaderRoute: typeof TodosRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/account/activity': {
-      id: '/account/activity'
-      path: '/activity'
-      fullPath: '/account/activity'
-      preLoaderRoute: typeof AccountActivityRouteImport
-      parentRoute: typeof AccountRouteRoute
-    }
+      id: '/account/activity';
+      path: '/activity';
+      fullPath: '/account/activity';
+      preLoaderRoute: typeof AccountActivityRouteImport;
+      parentRoute: typeof AccountRouteRoute;
+    };
     '/account/profile': {
-      id: '/account/profile'
-      path: '/profile'
-      fullPath: '/account/profile'
-      preLoaderRoute: typeof AccountProfileRouteImport
-      parentRoute: typeof AccountRouteRoute
-    }
+      id: '/account/profile';
+      path: '/profile';
+      fullPath: '/account/profile';
+      preLoaderRoute: typeof AccountProfileRouteImport;
+      parentRoute: typeof AccountRouteRoute;
+    };
     '/account/settings': {
-      id: '/account/settings'
-      path: '/settings'
-      fullPath: '/account/settings'
-      preLoaderRoute: typeof AccountSettingsRouteImport
-      parentRoute: typeof AccountRouteRoute
-    }
+      id: '/account/settings';
+      path: '/settings';
+      fullPath: '/account/settings';
+      preLoaderRoute: typeof AccountSettingsRouteImport;
+      parentRoute: typeof AccountRouteRoute;
+    };
     '/auth/callback': {
-      id: '/auth/callback'
-      path: '/auth/callback'
-      fullPath: '/auth/callback'
-      preLoaderRoute: typeof AuthCallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/callback';
+      path: '/auth/callback';
+      fullPath: '/auth/callback';
+      preLoaderRoute: typeof AuthCallbackRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/auth/confirm': {
-      id: '/auth/confirm'
-      path: '/auth/confirm'
-      fullPath: '/auth/confirm'
-      preLoaderRoute: typeof AuthConfirmRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/confirm';
+      path: '/auth/confirm';
+      fullPath: '/auth/confirm';
+      preLoaderRoute: typeof AuthConfirmRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/auth/forgot-password': {
-      id: '/auth/forgot-password'
-      path: '/auth/forgot-password'
-      fullPath: '/auth/forgot-password'
-      preLoaderRoute: typeof AuthForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/forgot-password';
+      path: '/auth/forgot-password';
+      fullPath: '/auth/forgot-password';
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/auth/login': {
-      id: '/auth/login'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/login';
+      path: '/auth/login';
+      fullPath: '/auth/login';
+      preLoaderRoute: typeof AuthLoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/auth/register': {
-      id: '/auth/register'
-      path: '/auth/register'
-      fullPath: '/auth/register'
-      preLoaderRoute: typeof AuthRegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/register';
+      path: '/auth/register';
+      fullPath: '/auth/register';
+      preLoaderRoute: typeof AuthRegisterRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/auth/update-password': {
-      id: '/auth/update-password'
-      path: '/auth/update-password'
-      fullPath: '/auth/update-password'
-      preLoaderRoute: typeof AuthUpdatePasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/update-password';
+      path: '/auth/update-password';
+      fullPath: '/auth/update-password';
+      preLoaderRoute: typeof AuthUpdatePasswordRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/billing/cancel': {
-      id: '/billing/cancel'
-      path: '/billing/cancel'
-      fullPath: '/billing/cancel'
-      preLoaderRoute: typeof BillingCancelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/billing/cancel';
+      path: '/billing/cancel';
+      fullPath: '/billing/cancel';
+      preLoaderRoute: typeof BillingCancelRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/billing/return': {
-      id: '/billing/return'
-      path: '/billing/return'
-      fullPath: '/billing/return'
-      preLoaderRoute: typeof BillingReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/billing/return';
+      path: '/billing/return';
+      fullPath: '/billing/return';
+      preLoaderRoute: typeof BillingReturnRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/billing/success': {
-      id: '/billing/success'
-      path: '/billing/success'
-      fullPath: '/billing/success'
-      preLoaderRoute: typeof BillingSuccessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/billing/success';
+      path: '/billing/success';
+      fullPath: '/billing/success';
+      preLoaderRoute: typeof BillingSuccessRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/demo/tanstack-query': {
-      id: '/demo/tanstack-query'
-      path: '/demo/tanstack-query'
-      fullPath: '/demo/tanstack-query'
-      preLoaderRoute: typeof DemoTanstackQueryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/demo/tanstack-query';
+      path: '/demo/tanstack-query';
+      fullPath: '/demo/tanstack-query';
+      preLoaderRoute: typeof DemoTanstackQueryRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/api/stripe/webhook': {
-      id: '/api/stripe/webhook'
-      path: '/api/stripe/webhook'
-      fullPath: '/api/stripe/webhook'
-      preLoaderRoute: typeof ApiStripeWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/api/stripe/webhook';
+      path: '/api/stripe/webhook';
+      fullPath: '/api/stripe/webhook';
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/demo/form/address': {
-      id: '/demo/form/address'
-      path: '/demo/form/address'
-      fullPath: '/demo/form/address'
-      preLoaderRoute: typeof DemoFormAddressRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/demo/form/address';
+      path: '/demo/form/address';
+      fullPath: '/demo/form/address';
+      preLoaderRoute: typeof DemoFormAddressRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/demo/form/simple': {
-      id: '/demo/form/simple'
-      path: '/demo/form/simple'
-      fullPath: '/demo/form/simple'
-      preLoaderRoute: typeof DemoFormSimpleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/demo/form/simple';
+      path: '/demo/form/simple';
+      fullPath: '/demo/form/simple';
+      preLoaderRoute: typeof DemoFormSimpleRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
 interface AccountRouteRouteChildren {
-  AccountActivityRoute: typeof AccountActivityRoute
-  AccountProfileRoute: typeof AccountProfileRoute
-  AccountSettingsRoute: typeof AccountSettingsRoute
+  AccountActivityRoute: typeof AccountActivityRoute;
+  AccountProfileRoute: typeof AccountProfileRoute;
+  AccountSettingsRoute: typeof AccountSettingsRoute;
 }
 
 const AccountRouteRouteChildren: AccountRouteRouteChildren = {
   AccountActivityRoute: AccountActivityRoute,
   AccountProfileRoute: AccountProfileRoute,
   AccountSettingsRoute: AccountSettingsRoute,
-}
+};
 
 const AccountRouteRouteWithChildren = AccountRouteRoute._addFileChildren(
   AccountRouteRouteChildren,
-)
+);
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -487,16 +487,16 @@ const rootRouteChildren: RootRouteChildren = {
   ApiStripeWebhookRoute: ApiStripeWebhookRoute,
   DemoFormAddressRoute: DemoFormAddressRoute,
   DemoFormSimpleRoute: DemoFormSimpleRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { getRouter } from './router.tsx';
+import type { createStart } from '@tanstack/react-start';
 declare module '@tanstack/react-start' {
   interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
+    ssr: true;
+    router: Awaited<ReturnType<typeof getRouter>>;
   }
 }

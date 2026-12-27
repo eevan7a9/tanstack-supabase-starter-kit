@@ -24,57 +24,59 @@ export function ForgotPasswordForm({
       title="Reset your password"
       icon={<LockKeyholeIcon size={27} strokeWidth={1.8} />}
     >
-      {recoveryFailed ? (
-        <FormErrorMessage message="This password-reset link is invalid or expired. Request a new one." />
-      ) : null}
+      <div className="flex flex-col gap-4">
+        {recoveryFailed ? (
+          <FormErrorMessage message="This password-reset link is invalid or expired. Request a new one." />
+        ) : null}
 
-      {sent ? (
-        <p role="status" className="text-(--sea-ink-soft)">
-          If an account exists for that email, we sent a password-reset link.
-        </p>
-      ) : (
-        <form
-          className="space-y-3"
-          onSubmit={async (event) => {
-            event.preventDefault();
-            if (isSubmitting) return;
-
-            setError('');
-            try {
-              setIsSubmitting(true);
-              await auth.requestPasswordReset(email);
-              setSent(true);
-            } catch (submitError) {
-              setError(getAuthErrorMessage(submitError, 'password-reset'));
-            } finally {
-              setIsSubmitting(false);
-            }
-          }}
-        >
-          <AuthField
-            label="Email"
-            type="email"
-            placeholder="user@email.com"
-            value={email}
-            onChange={setEmail}
-          />
-
-          {error ? <FormErrorMessage message={error} /> : null}
-
-          <Button
-            type="submit"
-            className="h-11 w-full text-base"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Sending…' : 'Send reset link'}
-          </Button>
-
-          <p className="text-center text-sm font-light text-(--sea-ink-soft)">
-            We&apos;ll send a password-reset link to your email if an account
-            exists with that address.
+        {sent ? (
+          <p role="status" className="text-(--sea-ink-soft)">
+            If an account exists for that email, we sent a password-reset link.
           </p>
-        </form>
-      )}
+        ) : (
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              if (isSubmitting) return;
+
+              setError('');
+              try {
+                setIsSubmitting(true);
+                await auth.requestPasswordReset(email);
+                setSent(true);
+              } catch (submitError) {
+                setError(getAuthErrorMessage(submitError, 'password-reset'));
+              } finally {
+                setIsSubmitting(false);
+              }
+            }}
+          >
+            <AuthField
+              label="Email"
+              type="email"
+              placeholder="user@email.com"
+              value={email}
+              onChange={setEmail}
+            />
+
+            {error ? <FormErrorMessage message={error} /> : null}
+
+            <Button
+              type="submit"
+              className="h-11 w-full text-base"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Sending…' : 'Send reset link'}
+            </Button>
+
+            <p className="text-center text-sm font-light text-(--sea-ink-soft)">
+              We&apos;ll send a password-reset link to your email if an account
+              exists with that address.
+            </p>
+          </form>
+        )}
+      </div>
 
       <p className="mt-6 text-center text-sm text-(--sea-ink-soft)">
         <Link to="/auth/login" className="font-semibold">
