@@ -300,7 +300,7 @@ Register `https://your-domain.com/api/stripe/webhook` in Stripe Dashboard. Use *
 | Schedule     | `subscription_schedule.created`, `subscription_schedule.updated`, `subscription_schedule.released`, `subscription_schedule.completed` |
 | Invoice      | `invoice.paid`, `invoice.payment_failed`                                                                                              |
 
-The locked Stripe SDK (23.4.0) defaults to `2026-12-16.endive` for API requests. Webhook endpoint versions are configured separately. Test billing flows when updating either version.
+The [Stripe client](src/lib/stripe/stripe.server.ts) pins outgoing API requests to `2026-12-16.endive`. Review this pin when upgrading the Stripe SDK. Webhook endpoint versions are configured separately in Stripe. Test billing flows when updating either version.
 
 ## Troubleshooting
 

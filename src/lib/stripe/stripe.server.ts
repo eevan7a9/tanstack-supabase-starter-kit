@@ -1,9 +1,15 @@
 import Stripe from 'stripe';
 
-export function getStripeClient() {
+let stripeClient: Stripe | undefined;
+
+export function getStripeClient(): Stripe {
+  if (stripeClient) return stripeClient;
+
   const secretKey = process.env.STRIPE_SECRET_KEY;
   if (!secretKey) throw new Error('STRIPE_SECRET_KEY is not configured.');
-  return new Stripe(secretKey);
+
+  stripeClient = new Stripe(secretKey, { apiVersion: '2026-12-16.endive' });
+  return stripeClient;
 }
 
 export function getAppUrl() {
