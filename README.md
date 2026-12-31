@@ -2,7 +2,33 @@
 
 A full-stack React starter with [TanStack Start](https://tanstack.com/start), [Supabase](https://supabase.com/), and Stripe subscriptions. It includes protected routes, email and Google sign-in, account activity, and realtime notifications. The UI uses Tailwind CSS and TanStack Query.
 
-**[Quick start](#quick-start) · [Commands](#useful-commands) · [Environment](#environment-variables) · [Auth](#authentication-redirects) · [Google](#google-social-sign-in) · [Stripe](#stripe-subscriptions) · [Troubleshooting](#troubleshooting)**
+**[Screenshots](#screenshots) · [Quick start](#quick-start) · [Commands](#useful-commands) · [Environment](#environment-variables) · [Auth](#authentication-redirects) · [Google](#google-social-sign-in) · [Stripe](#stripe-subscriptions) · [Troubleshooting](#troubleshooting)**
+
+## Screenshots
+
+Light and dark themes — click any screenshot to view it at full size.
+
+<table>
+  <thead>
+    <tr>
+      <th>Home</th>
+      <th>Pricing</th>
+      <th>Login</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="docs/screenshots/home-light.png"><img src="docs/screenshots/home-light.png" alt="Home page in light mode" width="300" /></a></td>
+      <td><a href="docs/screenshots/pricing-light.png"><img src="docs/screenshots/pricing-light.png" alt="Pricing page in light mode" width="300" /></a></td>
+      <td><a href="docs/screenshots/login-light.png"><img src="docs/screenshots/login-light.png" alt="Login page in light mode" width="300" /></a></td>
+    </tr>
+    <tr>
+      <td><a href="docs/screenshots/home-dark.png"><img src="docs/screenshots/home-dark.png" alt="Home page in dark mode" width="300" /></a></td>
+      <td><a href="docs/screenshots/pricing-dark.png"><img src="docs/screenshots/pricing-dark.png" alt="Pricing page in dark mode" width="300" /></a></td>
+      <td><a href="docs/screenshots/login-dark.png"><img src="docs/screenshots/login-dark.png" alt="Login page in dark mode" width="300" /></a></td>
+    </tr>
+  </tbody>
+</table>
 
 ## Quick start
 
